@@ -54,5 +54,14 @@ const COUNTER_CODE = ''; // your GoatCounter code, e.g. 'scrumtoolkit'. Empty = 
   }
 
   footer();
+
+  // Side panels sit just below the header, whatever height it wraps to (see assets/frame.css)
+  const bar = document.querySelector('.tk-bar');
+  if (bar) {
+    const measure = () => document.documentElement.style.setProperty('--bar-h', (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0) + 'px');
+    measure();
+    new ResizeObserver(measure).observe(bar);
+    addEventListener('resize', measure);
+  }
   count(page === 'index' ? 'home' : page, false);
 })();

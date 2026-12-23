@@ -37,3 +37,5 @@ Bank holidays live in `bank-holidays.json`. Dates for 2029 and 2030 are worked o
 ## Privacy
 
 Each page has a content security policy that stops it sending data anywhere except the visit counter. Shared plans are packed into the part of the link after `#`, which browsers don't send to servers.
+
+Page width, header, footer line-up and the side panel are shared by every tool. They live in `assets/frame.css`, so change them there, not in each page.

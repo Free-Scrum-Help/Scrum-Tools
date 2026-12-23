@@ -38,7 +38,7 @@
       try { localStorage.setItem(KEY, next); } catch { /* works for this page only */ }
       apply(next);
     };
-    (document.querySelector('.header-actions, .hdr-right, .topbar') || document.querySelector('.header-inner') || document.body).append(button);
+    (document.querySelector('.tk-bar') || document.body).append(button);
     apply(root.dataset.theme);
   });
 })();

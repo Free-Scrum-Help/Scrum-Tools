@@ -43,11 +43,6 @@ html[data-theme=light] {
 body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color:var(--text-primary); min-height:100vh; }
 
 .header { background:var(--navy-900); border-bottom:1px solid var(--border); height:52px; padding:0 28px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
-.logo { font-family:'Outfit',sans-serif; font-size:0.95rem; font-weight:700; display:flex; align-items:center; gap:8px; }
-.logo-pip { width:7px; height:7px; background:var(--orange); border-radius:50%; }
-.logo em { color:var(--orange); font-style:normal; }
-.logo a { color:var(--text-secondary); text-decoration:none; font-weight:500; font-size:0.85rem; }
-.logo a:hover { color:var(--text-primary); }
 .hdr-right { display:flex; gap:8px; align-items:center; }
 .save-lz { font-size:0.7rem; color:var(--text-tertiary); padding:3px 10px; border-radius:20px; border:1px solid var(--border); transition:all 0.3s; }
 .save-lz.saved { color:var(--green); border-color:rgba(34,201,122,0.3); }
@@ -60,11 +55,8 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .btn-danger:hover { background:rgba(255,82,82,0.16); }
 .btn-small { padding:4px 10px; font-size:0.72rem; }
 
-.page { max-width:1280px; margin:0 auto; padding:24px 24px 16px; }
-/* Three layouts: one column up to 880px, two up to 1499px, three from 1500px.
-   --top is the space the sticky header takes and --foot the page footer, so the side
-   never runs past the window and is never pushed up at the end of the page. */
-.layout { --top:72px; --foot:96px; display:grid; grid-template-columns:minmax(0,1fr) clamp(320px,31vw,400px); gap:20px; align-items:start; }
+/* Three layouts, on the breakpoints in frame.css, which also sets --top and --foot */
+.layout { display:grid; grid-template-columns:minmax(0,1fr) clamp(320px,31vw,400px); gap:20px; align-items:start; }
 .side { position:sticky; top:var(--top); display:flex; flex-direction:column; gap:14px; min-width:0; max-height:calc(100vh - var(--top) - var(--foot)); max-height:calc(100dvh - var(--top) - var(--foot)); }
 .side .card { margin-bottom:0; }
 .side-a { display:contents; }
@@ -75,22 +67,20 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .pane[hidden] { display:none; }
 .pane:focus-visible { outline:2px solid var(--orange); outline-offset:-2px; }
 @media (min-width:1500px){
-  .page, body .tk-foot { max-width:1680px; }
   .layout { grid-template-columns:minmax(0,1fr) 744px; }
   .side { display:grid; grid-template-columns:340px minmax(0,1fr); gap:20px; align-items:start; }
   .side-a { display:flex; flex-direction:column; gap:14px; min-height:0; max-height:inherit; }
   .guide { max-height:inherit; }
 }
 @media (max-width:880px){
-  .layout { --top:0px; grid-template-columns:minmax(0,1fr); gap:0; }
-  .header{ height:auto; flex-wrap:wrap; gap:8px; padding:10px 24px; position:static; } .hdr-right{ flex-wrap:wrap; }
+  .layout { grid-template-columns:minmax(0,1fr); gap:0; }
   .side,.side-a { display:contents; }
   .ready { order:-1; position:sticky; top:var(--top); z-index:50; box-shadow:0 6px 18px rgb(8 14 26 / .18); }
   .side .ready { margin-bottom:16px; }
   .guide { order:2; scroll-margin-top:calc(var(--top) + 84px); }
   .pane { overflow:visible; }
 }
-@media (max-width:680px){ .header{ padding:10px 14px; } .page{ padding:16px 12px; } .card-head{ flex-wrap:wrap; } }
+@media (max-width:680px){ .card-head{ flex-wrap:wrap; } }
 
 .card { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; margin-bottom:20px; }
 .card-head { padding:14px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
@@ -209,12 +199,13 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
   .card{border:1px solid #ccc;}
 }
 </style>
+<link href="assets/frame.css" rel="stylesheet">
 </head>
 <body>
 
-<div class="header">
-  <div class="logo"><div class="logo-pip"></div>PBI Refinement <em>/ Story Readiness</em> &nbsp;<a href="index.html">← All tools</a></div>
-  <div class="hdr-right">
+<div class="header tk-bar">
+  <a class="tk-brand" href="index.html"><span class="tk-mark" aria-hidden="true">SR</span><span class="tk-name">PBI Refinement <em>Story Readiness</em><small>← All free tools</small></span></a>
+  <div class="hdr-right tk-actions">
     <span class="save-lz" id="saveLz">Ready</span>
     <button class="btn btn-ghost" onclick="copyOut()">📋 Copy</button>
     <button class="btn btn-ghost" onclick="exportPDF()">📄 PDF</button>

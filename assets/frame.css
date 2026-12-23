@@ -1,0 +1,57 @@
+/* The frame every page shares: width, side margins, header, footer line-up and the side panel.
+   Load it after the page's own <style>. Change it here and every tool changes with it.
+
+   Breakpoints used across the toolkit:
+     up to 880px    one column, and the result sits in a slim bar that stays at the top
+     881 to 1499px  two columns, with the result in a side panel that stays in view
+     1500px and up  room for a third column */
+:root {
+  --frame:1680px; --gut:24px;
+  --edge:max(var(--gut), calc((100% - var(--frame)) / 2 + var(--gut)));
+  --bar-h:60px; /* site.js keeps this equal to the real header height, or 0 when it scrolls away */
+  --top:calc(var(--bar-h) + 20px);
+  --foot:96px;  /* room for the footer, so the side panel is never pushed up at the end of a page */
+}
+@media (max-width:680px) { :root { --gut:14px; } }
+@media (max-width:880px) { :root { --bar-h:0px; --top:var(--bar-h); } }
+
+/* Everything starts and ends on the same two lines */
+body > .tk-bar, body > .page, body > .hero, body > .section, body > .footer, body > .tabs-area, body > .main,
+body > .layout, body > .tabs, body > .track-bar, body > .view-bar, body > .tk-foot {
+  max-width:none; margin-left:0; margin-right:0; padding-left:var(--edge); padding-right:var(--edge);
+}
+body > .page { padding-top:24px; padding-bottom:16px; }
+
+/* Header */
+.tk-bar { position:sticky; top:0; z-index:200; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; height:auto; min-height:60px; padding-top:10px; padding-bottom:10px; }
+.tk-bar > .header-inner { display:contents; }
+.tk-brand { display:flex; align-items:center; gap:12px; margin-right:auto; color:inherit; text-decoration:none; }
+.tk-mark { flex:none; width:36px; height:36px; border-radius:9px; display:grid; place-items:center; background:var(--mark,var(--orange)); color:#fff; font:900 .8rem/1 'Outfit',sans-serif; letter-spacing:-.02em; }
+.tk-name { font:800 1rem/1.2 'Outfit',sans-serif; letter-spacing:-.01em; white-space:nowrap; }
+.tk-name em { font-style:normal; color:var(--brand,var(--orange)); }
+.tk-name small { display:block; margin-top:1px; font:500 .74rem/1.3 'IBM Plex Sans',sans-serif; letter-spacing:0; color:rgb(var(--ink,240 244 255) / .74); }
+a.tk-brand:hover small { text-decoration:underline; }
+a.tk-brand:focus-visible { outline:2px solid var(--brand,var(--orange)); outline-offset:4px; border-radius:6px; }
+.tk-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.tk-bar .btn, .tk-bar .tk-theme { font:600 .78rem/1.2 'IBM Plex Sans',sans-serif; padding:7px 12px; border-radius:8px; white-space:nowrap; }
+/* When the header needs two rows: name and theme button on top, actions in one row below */
+@media (max-width:880px) {
+  .tk-bar { position:static; }
+  .tk-brand { flex:1; min-width:0; }
+  .tk-name { white-space:normal; }
+  .tk-bar .tk-actions { order:3; width:100%; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:calc(-1 * var(--gut)); padding-right:var(--gut); }
+  .tk-bar .tk-actions > * { flex:none; }
+}
+
+/* A page with its result at the side */
+.tk-split { display:grid; grid-template-columns:minmax(0,1fr) clamp(320px,31vw,400px); gap:20px; align-items:start; }
+.tk-side { position:sticky; top:var(--top); display:flex; flex-direction:column; gap:14px; min-width:0; max-height:calc(100vh - var(--top) - var(--foot)); max-height:calc(100dvh - var(--top) - var(--foot)); }
+.tk-side > *, .tk-split > div > :last-child { margin-bottom:0; }
+@media (max-width:880px) {
+  .tk-split { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .tk-split > *, .tk-side > * { min-width:0; }
+  .tk-side { display:contents; }
+  .tk-pin { order:-1; position:sticky; top:var(--top); z-index:50; box-shadow:0 6px 18px rgb(8 14 26 / .18); }
+}
+
+@media print { .tk-bar { position:static; } .tk-split { display:block; } .tk-side { position:static; max-height:none; } }
