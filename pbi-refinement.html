@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="Check a user story against INVEST and a Definition of Ready, and write its acceptance criteria. Free, no sign-up.">
+<meta name="description" content="Write user stories, check them against INVEST and a Definition of Ready, and export the whole backlog for Jira. Free, no sign-up.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://free-scrum-help.github.io/Scrum-Tools/pbi-refinement.html">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scrum Toolkit">
 <meta property="og:title" content="Is this story ready?">
-<meta property="og:description" content="Check a user story against INVEST and a Definition of Ready, and write its acceptance criteria. Free, no sign-up.">
+<meta property="og:description" content="Write user stories, check them against INVEST and a Definition of Ready, and export the whole backlog for Jira. Free, no sign-up.">
 <meta property="og:url" content="https://free-scrum-help.github.io/Scrum-Tools/pbi-refinement.html">
 <meta property="og:image" content="https://free-scrum-help.github.io/Scrum-Tools/assets/share-home.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,6 +53,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .btn-ghost:hover { background:rgb(var(--fg,255 255 255) / 0.1); color:var(--text-primary); }
 .btn-danger { background:rgba(255,82,82,0.08); color:var(--red); border:1px solid rgba(255,82,82,0.18); }
 .btn-danger:hover { background:rgba(255,82,82,0.16); }
+[hidden] { display:none !important; }
 .btn-small { padding:4px 10px; font-size:0.72rem; }
 
 /* Three layouts, on the breakpoints in frame.css, which also sets --top and --foot */
@@ -81,6 +82,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
   .pane { overflow:visible; }
 }
 @media (max-width:680px){ .card-head{ flex-wrap:wrap; } }
+@media (max-width:1000px){ .tk-bar .tk-actions { order:3; width:100%; } }
 
 .card { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; margin-bottom:20px; }
 .card-head { padding:14px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
@@ -138,6 +140,46 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 @media (max-width:480px){ .ready-row{ gap:8px; padding:10px 12px 8px; } .ring-verdict{ font-size:1rem; padding:4px 9px; } .ring-label{ display:none; } }
 @media (max-width:360px){ .ring-verdict{ font-size:.88rem; padding:4px 7px; } .ring-num{ font-size:.92rem; } .ready-jump{ font-size:.7rem; padding:7px; } }
 
+.ready-add { padding:10px 14px 12px; }
+.js-add { width:100%; justify-content:center; padding:10px 14px; }
+.js-add:disabled { opacity:.45; cursor:not-allowed; }
+.edit-note { font-size:0.74rem; line-height:1.45; color:var(--text-tertiary); margin-top:8px; }
+.edit-note:empty { display:none; }
+.story-actions { display:none; }
+@media (max-width:880px){ .ready-add{ display:none; } .story-actions{ display:block; margin-bottom:20px; } }
+
+/* Backlog */
+.meta-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-top:16px; }
+.meta-row .fg { min-width:0; } .meta-row .ref-input { width:100%; height:38px; font-family:inherit; }
+.meta-row .fg.wide { grid-column:span 2; }
+@media (max-width:480px){ .meta-row .fg.wide { grid-column:auto / span 1; } .meta-row { grid-template-columns:1fr 1fr; } .meta-row .fg.wide { grid-column:1 / -1; } }
+.backlog { scroll-margin-top:calc(var(--bar-h) + 76px); margin-top:20px; }
+.backlog .card-head { flex-wrap:wrap; }
+.bl-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.bl-list { list-style:none; }
+.bl-item { display:grid; grid-template-columns:28px minmax(0,1fr) auto auto auto; gap:4px 14px; align-items:center; padding:12px 22px; border-bottom:1px solid var(--border); }
+.bl-item.current { background:var(--orange-dim); }
+.bl-no { font:700 0.85rem 'Outfit',sans-serif; color:var(--text-tertiary); }
+.bl-main { min-width:0; background:none; border:0; text-align:left; color:inherit; font:inherit; cursor:pointer; padding:2px 0; }
+.bl-title { display:block; font-weight:600; font-size:0.9rem; overflow-wrap:anywhere; }
+.bl-main:hover .bl-title { text-decoration:underline; }
+.bl-sub { display:block; font-size:0.76rem; line-height:1.5; color:var(--text-tertiary); overflow-wrap:anywhere; }
+.bl-chip { font-size:0.74rem; font-weight:600; padding:3px 9px; border-radius:8px; white-space:nowrap; }
+.bl-pts { font:800 1rem 'Outfit',sans-serif; min-width:52px; text-align:right; white-space:nowrap; }
+.bl-pts small { font:500 0.72rem 'IBM Plex Sans',sans-serif; color:var(--text-tertiary); }
+.bl-tools { display:flex; gap:4px; }
+.bl-tools .btn { padding:5px 9px; font-size:0.72rem; }
+.bl-tools .btn:disabled { opacity:.35; cursor:default; }
+.bl-foot { padding:14px 22px; font-size:0.8rem; line-height:1.6; color:var(--text-secondary); }
+.bl-foot ol { margin:8px 0 8px 20px; } .bl-foot summary { cursor:pointer; font-weight:600; color:var(--text-primary); }
+.bl-empty { padding:22px; font-size:0.84rem; line-height:1.6; color:var(--text-tertiary); }
+.bl-main:focus-visible,.check-row:focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
+@media (max-width:760px){
+  .bl-item { grid-template-columns:22px minmax(0,1fr) auto; padding:12px 14px; gap:6px 10px; }
+  .bl-item .bl-no,.bl-item .bl-main { grid-row:1; } .bl-item .bl-pts { grid-row:1; grid-column:3; }
+  .bl-item .bl-chip { grid-row:2; grid-column:2; justify-self:start; } .bl-item .bl-tools { grid-row:3; grid-column:2 / -1; }
+}
+
 /* Guidance tabs */
 .tabs { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); border-bottom:1px solid var(--border); flex:none; }
 .tab { background:none; border:none; border-bottom:2px solid transparent; padding:10px 4px 8px; cursor:pointer; font:600 0.75rem/1.25 'IBM Plex Sans',sans-serif; color:var(--text-tertiary); }
@@ -169,6 +211,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .sc-green{color:var(--green)} .sc-amber{color:var(--amber)} .sc-red{color:var(--red)}
 
 .check-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:2px; }
+button.check-row { width:100%; background:none; border:0; color:inherit; font:inherit; text-align:left; }
 .check-row { display:flex; align-items:flex-start; gap:9px; padding:5px 6px; border-radius:6px; cursor:pointer; transition:background 0.15s; }
 .check-row:hover { background:rgb(var(--fg,255 255 255) / 0.02); }
 .check-box { width:18px; height:18px; border-radius:5px; border:1.5px solid var(--border-strong); flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; transition:all 0.15s; }
@@ -189,12 +232,13 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 
 .invest-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:2px; }
 .empty-hint { font-size:0.78rem; color:var(--text-tertiary); font-style:italic; padding:6px 0; }
-.mini-toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:310; background:var(--navy-600); border:1px solid var(--border-strong); border-radius:10px; padding:11px 16px; box-shadow:0 12px 40px rgba(0,0,0,0.5); font-size:0.82rem; display:none; }
+.mini-toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:310; background:var(--navy-600); border:1px solid var(--border-strong); border-radius:10px; padding:11px 16px; box-shadow:0 12px 40px rgba(0,0,0,0.5); font-size:0.82rem; display:none; align-items:center; gap:14px; max-width:calc(100vw - 28px); }
+.mini-toast button { background:none; border:0; color:var(--orange); font:700 0.82rem inherit; cursor:pointer; padding:4px; white-space:nowrap; }
 .disclaimer { font-size:0.72rem; color:var(--text-tertiary); line-height:1.5; padding:12px 14px; background:rgba(91,155,245,0.05); border:1px solid rgba(91,155,245,0.15); border-radius:8px; margin-top:12px; }
 
 @media print {
   body{background:white;color:black;}
-  .header,.hdr-right,.side,.ready,.guide,.sugg-wide,.btn,.pattern-chips,.toggle-mode,.ac-actions{display:none!important;}
+  .header,.hdr-right,.side,.ready,.guide,.sugg-wide,.backlog,.btn,.pattern-chips,.toggle-mode,.ac-actions{display:none!important;}
   .layout{grid-template-columns:1fr;}
   .card{border:1px solid #ccc;}
 }
@@ -210,7 +254,8 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
     <button class="btn btn-ghost" onclick="copyOut()">📋 Copy</button>
     <button class="btn btn-ghost" onclick="exportPDF()">📄 PDF</button>
     <button class="btn btn-ghost" onclick="exportWord()">📝 Word</button>
-    <button class="btn btn-danger" onclick="if(confirm('Clear this story and start over?'))resetAll()">Clear</button>
+    <button class="btn btn-ghost" id="backlogBtn" onclick="showBacklog()">📚 Backlog</button>
+    <button class="btn btn-danger" id="clearBtn" onclick="clearStory()">Clear</button>
   </div>
 </div>
 
@@ -241,6 +286,13 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
             <label class="field-label">User story</label>
             <textarea class="freeform" id="freeText" placeholder="As a …, I want …, so that …" oninput="onInput()"></textarea>
           </div>
+
+          <div class="meta-row">
+            <div class="fg"><label class="field-label" for="s-type">Type</label><select class="ref-input" id="s-type" onchange="onInput()"><option>Story</option><option>Task</option><option>Bug</option></select></div>
+            <div class="fg"><label class="field-label" for="s-priority">Priority</label><select class="ref-input" id="s-priority" onchange="onInput()"><option value="">Not set</option><option>Highest</option><option>High</option><option>Medium</option><option>Low</option><option>Lowest</option></select></div>
+            <div class="fg"><label class="field-label" for="s-points">Story points</label><input class="ref-input" id="s-points" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 5" oninput="onInput()"></div>
+            <div class="fg wide"><label class="field-label" for="s-labels">Labels</label><input class="ref-input" id="s-labels" placeholder="checkout, mobile" oninput="onInput()"></div>
+          </div>
         </div>
       </div>
 
@@ -265,6 +317,11 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
           <textarea class="freeform" id="notes" placeholder="Assumptions, dependencies, questions to raise in refinement…" oninput="onInput()"></textarea>
         </div>
       </div>
+
+      <div class="story-actions">
+        <button class="btn btn-primary js-add" type="button" onclick="addOrFinish()"></button>
+        <div class="edit-note"></div>
+      </div>
     </div>
 
     <!-- RIGHT: readiness, then the guidance as tabs -->
@@ -277,6 +334,10 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
             <button class="ready-jump" id="readyJump" type="button">Guidance</button>
           </div>
           <div class="ready-bar" id="scoreBar"><i></i></div>
+          <div class="ready-add">
+            <button class="btn btn-primary js-add" type="button" onclick="addOrFinish()"></button>
+            <div class="edit-note"></div>
+          </div>
         </div>
         <!-- wide screens: Suggestions moves in here, out of the tabs -->
         <div class="card sugg-wide" id="suggWide"></div>
@@ -316,9 +377,19 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
       </div>
     </div>
   </div>
+
+  <section class="card backlog" id="backlog" aria-labelledby="blHead">
+    <div class="card-head"><h2 id="blHead">📚 Backlog</h2>
+      <div class="bl-actions">
+        <button class="btn btn-primary" id="jiraBtn" onclick="exportJira()">⬇ Export for Jira</button>
+        <button class="btn btn-danger" id="blClear" onclick="clearBacklog()">Empty backlog</button>
+      </div>
+    </div>
+    <div id="blBody"></div>
+  </section>
 </div>
 
-<div class="mini-toast" id="toast"></div>
+<div class="mini-toast" id="toast" role="status"></div>
 <script src="assets/vendor/docx-8.5.0.js" async></script>
 <script>
 // ════════════════════════════════════════
@@ -376,12 +447,17 @@ const INVEST_ITEMS = [
   {k:'T',name:'Testable',desc:'Has criteria you can verify'},
 ];
 
-let state = {
+const blankStory = () => ({
+  id:null, // set once the story is in the backlog
   storyMode:'template', acMode:'gherkin',
   ref:'', title:'', role:'', want:'', benefit:'', freeText:'',
+  type:'Story', priority:'', points:'', labels:'',
   acGherkin:[], acChecklist:[], notes:'',
-  dorManual:{}, // id -> bool for non-auto items
-};
+  dorManual:{},    // id -> bool for non-auto items
+  investManual:{}, // letter -> bool where someone changed the automatic answer
+});
+let state = blankStory();
+let backlog = []; // every story, in order. The one being edited is updated as you type.
 let saveTimer=null;
 
 // ════════════════════════════════════════
@@ -389,15 +465,35 @@ let saveTimer=null;
 // ════════════════════════════════════════
 function save(){
   showLz('saving'); clearTimeout(saveTimer);
-  saveTimer=setTimeout(()=>{ try{ localStorage.setItem('pbiRefinement', JSON.stringify(state)); showLz('saved'); }catch{ showLz('err'); } },500);
+  saveTimer=setTimeout(flush,500);
+}
+function flush(){
+  clearTimeout(saveTimer); saveTimer=null;
+  try{
+    localStorage.setItem('pbiRefinement', JSON.stringify(state));
+    localStorage.setItem('pbiBacklog', JSON.stringify(backlog));
+    showLz('saved');
+  }catch{ showLz('err'); }
+}
+function readBacklog(){
+  try{ const b=JSON.parse(localStorage.getItem('pbiBacklog')); return Array.isArray(b)?b.filter(x=>x&&x.id).map(x=>Object.assign(blankStory(),x)):[]; }catch{ return []; }
 }
 function load(){
-  try{ const s=localStorage.getItem('pbiRefinement'); if(s) state=Object.assign(state,JSON.parse(s)); }catch{}
+  try{ const s=localStorage.getItem('pbiRefinement'); if(s) state=Object.assign(blankStory(),JSON.parse(s)); }catch{}
+  backlog=readBacklog();
+  if(state.id && !backlog.some(b=>b.id===state.id)) state.id=null;
 }
+addEventListener('pagehide',()=>{ if(saveTimer) flush(); });
+addEventListener('storage',e=>{ // the same page open in another tab
+  if(e.key!=='pbiBacklog') return;
+  backlog=readBacklog(); if(state.id && !backlog.some(b=>b.id===state.id)) state.id=null;
+  renderBacklog();
+});
 function showLz(s){ const el=document.getElementById('saveLz');
   if(s==='saving'){el.textContent='Saving…';el.className='save-lz';}
   else if(s==='saved'){el.textContent='✓ Saved';el.className='save-lz saved';setTimeout(()=>{el.textContent='Auto-saved';el.className='save-lz';},1600);}
-  else{el.textContent='Error';el.className='save-lz';}
+  else if(s==='ready'){el.textContent='Auto-saves';el.className='save-lz';}
+  else{el.textContent='Not saved';el.className='save-lz';}
 }
 
 // ════════════════════════════════════════
@@ -453,6 +549,7 @@ function onInput(){
   state.ref=val('storyRef'); state.title=val('storyTitle');
   state.role=val('t-role'); state.want=val('t-want'); state.benefit=val('t-benefit');
   state.freeText=val('freeText'); state.notes=val('notes');
+  state.type=val('s-type'); state.priority=val('s-priority'); state.points=val('s-points'); state.labels=val('s-labels');
   save(); evaluate();
 }
 function val(id){ const e=document.getElementById(id); return e?e.value:''; }
@@ -460,23 +557,26 @@ function val(id){ const e=document.getElementById(id); return e?e.value:''; }
 // ════════════════════════════════════════
 // STORY TEXT ASSEMBLY
 // ════════════════════════════════════════
-function storyText(){
-  if(state.storyMode==='free') return (state.freeText||'').trim();
-  const r=state.role.trim(), w=state.want.trim(), b=state.benefit.trim();
+function storyText(s=state){
+  if(s.storyMode==='free') return (s.freeText||'').trim();
+  const r=s.role.trim(), w=s.want.trim(), b=s.benefit.trim();
   if(!r&&!w&&!b) return '';
-  return `As a ${r||'…'}, I want ${w||'…'}, so that ${b||'…'}`;
+  // People often type "a shopper" or "so that I…" even though the label already says it
+  const [,given,who]=r.match(/^(?:as )?(?:(an?) )?(.*)$/is), art=given?given.toLowerCase():/^[aeio]/i.test(who)?'an':'a';
+  return `As ${art} ${who||'…'}, I want ${w.replace(/^i want /i,'')||'…'}, so that ${b.replace(/^so that /i,'')||'…'}`;
 }
-function hasFormat(){
-  const t=storyText().toLowerCase();
-  if(state.storyMode==='template') return !!(state.role.trim()&&state.want.trim());
+function hasFormat(s=state){
+  const t=storyText(s).toLowerCase();
+  if(s.storyMode==='template') return !!(s.role.trim()&&s.want.trim());
   return /as a.+i want/i.test(t);
 }
-function hasBenefit(){
-  if(state.storyMode==='template') return !!state.benefit.trim();
-  return /so that\s+\S+/i.test(state.freeText||'');
+function hasBenefit(s=state){
+  if(s.storyMode==='template') return !!s.benefit.trim();
+  return /so that\s+\S+/i.test(s.freeText||'');
 }
-function acCount(){ return state.acMode==='gherkin' ? state.acGherkin.length : state.acChecklist.filter(c=>c.text&&c.text.trim()).length; }
-function hasAc(){ return acCount()>0; }
+const filled=a=>[a.given,a.when,a.then].some(x=>x&&x.trim()); // an empty scenario is not a criterion yet
+function acCount(s=state){ return s.acMode==='gherkin' ? s.acGherkin.filter(filled).length : s.acChecklist.filter(c=>c.text&&c.text.trim()).length; }
+function hasAc(s=state){ return acCount(s)>0; }
 
 // ════════════════════════════════════════
 // ACCEPTANCE CRITERIA
@@ -540,6 +640,22 @@ function findVagueWords(text){
   const low=' '+text.toLowerCase()+' ';
   return VAGUE_WORDS.filter(w=> low.includes(' '+w+' ') || low.includes(' '+w+',') || low.includes(' '+w+'.'));
 }
+function scoreOf(s){
+  const text=storyText(s); if(!text) return 0;
+  let score=0;
+  if(hasFormat(s)) score+=22;
+  if(hasBenefit(s)) score+=18;
+  if(hasAc(s)) score+=25;
+  if(acCount(s)>=2) score+=8;
+  if(!findVagueWords(text+' '+s.notes).length) score+=12;
+  const manual=DOR_ITEMS.filter(d=>!d.auto);
+  score+=Math.round(manual.filter(d=>s.dorManual[d.id]).length/manual.length*15);
+  return Math.min(100,score);
+}
+function verdictOf(s){
+  const n=scoreOf(s);
+  return !storyText(s)?['Start writing','']:n>=80?['Looks ready','v-ready']:n>=50?['Almost there','v-close']:['Needs work','v-notready'];
+}
 function evaluate(){
   const text=storyText();
   const flags=[];
@@ -552,19 +668,7 @@ function evaluate(){
   // DoR auto items
   const autoResults={ hasFormat:fmt, hasBenefit:ben, hasAc:ac };
 
-  // SCORE — weighted
-  let score=0;
-  if(fmt) score+=22;
-  if(ben) score+=18;
-  if(ac) score+=25;
-  if(acCount()>=2) score+=8;
-  if(vague.length===0 && text) score+=12;
-  // manual DoR contributes
-  const manualItems=DOR_ITEMS.filter(d=>!d.auto);
-  const manualDone=manualItems.filter(d=>state.dorManual[d.id]).length;
-  score += Math.round((manualDone/manualItems.length)*15);
-  if(!text) score=0;
-  score=Math.min(100,score);
+  const score=scoreOf(state);
 
   // verdict
   const v=document.getElementById('verdict'), n=document.getElementById('scoreNum');
@@ -572,10 +676,7 @@ function evaluate(){
   n.textContent = text? ('~'+shownScore+'/100') : '—';
   n.className='ring-num '+(!text?'':score>=80?'sc-green':score>=50?'sc-amber':'sc-red');
   const bar=document.getElementById('scoreBar'); bar.className='ready-bar '+n.className.replace('ring-num ',''); bar.firstElementChild.style.width=(text?shownScore:0)+'%';
-  if(!text){ v.textContent='Start writing'; v.className='ring-verdict'; }
-  else if(score>=80){ v.textContent='Looks ready'; v.className='ring-verdict v-ready'; }
-  else if(score>=50){ v.textContent='Almost there'; v.className='ring-verdict v-close'; }
-  else { v.textContent='Needs work'; v.className='ring-verdict v-notready'; }
+  const [word,look]=verdictOf(state); v.textContent=word; v.className='ring-verdict '+look;
 
   // FLAGS
   if(!text){ flags.push(['info','✍️','Write your story to get suggestions.']); }
@@ -601,6 +702,7 @@ function evaluate(){
   renderSplit({wordCount,text,acCount:acCount()});
   // DoR
   renderDor(autoResults);
+  syncBacklog();
 }
 
 // Splitting guidance — always visible as reference, highlights when the story looks large
@@ -632,22 +734,34 @@ function renderInvest(ctx){
     S: ctx.text? (ctx.wordCount>60?'warn':'good') : null,
     T: ctx.ac? 'good' : (ctx.text?'warn':null),
   };
-  // Independent and Negotiable can't be read from the text, so they don't count towards the total
-  const auto=['V','E','S','T'], good=auto.filter(k=>hints[k]==='good').length;
-  setTabCount('invest',ctx.text?good+'/'+auto.length:'—');
+  const ticked=k=>state.investManual[k]??(hints[k]==='good');
+  setTabCount('invest',INVEST_ITEMS.filter(it=>ticked(it.k)).length+'/'+INVEST_ITEMS.length);
+  investAuto=hints;
   document.getElementById('investGrid').innerHTML = INVEST_ITEMS.map(it=>{
-    const h=hints[it.k];
-    const dot = h==='good'?'✓':h==='warn'?'!':'';
-    const cls = h==='good'?'done':'';
-    const box = h==='good'?'<div class="check-box done" style="background:var(--green-fill,var(--green));border-color:var(--green)">✓</div>'
-              : h==='warn'?'<div class="check-box" style="background:var(--amber-fill,var(--amber));border-color:var(--amber);color:#0D1829">!</div>'
-              : '<div class="check-box"></div>';
-    return `<div class="check-row ${cls}" style="cursor:default">
-      ${box}
-      <div><div class="check-text"><strong>${it.k}</strong> · ${it.name}${it.k==='I'||it.k==='N'?'<span class="check-auto-tag">ask the team</span>':''}</div><div class="check-hint">${it.desc}</div></div>
-    </div>`;
+    const on=ticked(it.k), byHand=it.k in state.investManual;
+    const tag=byHand?'':hints[it.k]==='good'?'auto':hints[it.k]==='warn'?'check':(it.k==='I'||it.k==='N')&&!on?'ask the team':'';
+    return checkRow('invest',it.k,on,!on&&hints[it.k]==='warn'&&!byHand,`<strong>${it.k}</strong> · ${it.name}`,it.desc,tag);
   }).join('');
 }
+let investAuto={};
+// Ticking by hand wins over the automatic answer. Going back to the automatic answer forgets the change.
+function toggleInvest(k){
+  const auto=investAuto[k]==='good', next=!(state.investManual[k]??auto);
+  if(next===auto) delete state.investManual[k]; else state.investManual[k]=next;
+  save(); evaluate();
+}
+function checkRow(list,id,on,warn,label,hint,tag){
+  const box=warn?'<span class="check-box" style="background:var(--amber-fill,var(--amber));border-color:var(--amber);color:#0D1829">!</span>':`<span class="check-box">${on?'✓':''}</span>`;
+  return `<button type="button" class="check-row ${on?'done':''}" role="checkbox" aria-checked="${on}" data-list="${list}" data-id="${id}">
+    ${box}<span><span class="check-text">${label}${tag?`<span class="check-auto-tag">${tag}</span>`:''}</span><span class="check-hint" style="display:block">${hint}</span></span>
+  </button>`;
+}
+document.addEventListener('click',e=>{
+  const row=e.target.closest('button.check-row'); if(!row) return;
+  const {list,id}=row.dataset;
+  if(list==='invest') toggleInvest(id); else toggleDor(id);
+  document.querySelector(`button.check-row[data-list="${list}"][data-id="${id}"]`)?.focus({preventScroll:true}); // the list was redrawn
+});
 
 function toggleDor(id){ state.dorManual[id]=!state.dorManual[id]; save(); evaluate(); }
 function renderDor(autoResults){
@@ -660,22 +774,153 @@ function renderDor(autoResults){
         <div><div class="check-text">${d.label}<span class="check-auto-tag">auto</span></div><div class="check-hint">${d.hint}</div></div>
       </div>`;
     }
-    const done=!!state.dorManual[d.id];
-    return `<div class="check-row ${done?'done':''}" onclick="toggleDor('${d.id}')">
-      <div class="check-box ${done?'done':''}">${done?'✓':''}</div>
-      <div><div class="check-text">${d.label}</div><div class="check-hint">${d.hint}</div></div>
-    </div>`;
+    return checkRow('dor',d.id,!!state.dorManual[d.id],false,d.label,d.hint,'');
   }).join('');
+}
+
+// ════════════════════════════════════════
+// BACKLOG
+// ════════════════════════════════════════
+const plural=(n,w)=>n+' '+(n===1?w:w.endsWith('y')?w.slice(0,-1)+'ies':w+'s');
+const hasContent=s=>!!(s.title.trim()||storyText(s)||s.notes.trim()||acCount(s));
+function titleOf(s){
+  const t=s.title.trim()||(s.storyMode==='free'?s.freeText.trim().split('\n')[0]:s.want.trim());
+  return t?t[0].toUpperCase()+t.slice(1):'Untitled story';
+}
+// The open story keeps its backlog entry up to date
+function syncBacklog(){
+  const i=state.id?backlog.findIndex(b=>b.id===state.id):-1;
+  if(i>=0) backlog[i]=structuredClone(state);
+  renderBacklog();
+}
+function putInBacklog(){
+  state.id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  backlog.push(structuredClone(state));
+}
+function openStory(s){ state=Object.assign(blankStory(),structuredClone(s)); hydrate(); evaluate(); flush(); }
+// The next story keeps the way you like to write
+const nextStory=()=>Object.assign(blankStory(),{storyMode:state.storyMode,acMode:state.acMode});
+function toTop(){ scrollTo({top:0,behavior:calm()}); }
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function addOrFinish(){
+  if(!hasContent(state)) return;
+  if(state.id){ openStory(nextStory()); toTop(); return; }
+  putInBacklog(); openStory(nextStory()); toTop();
+  toast('✓ Added. '+plural(backlog.length,'story')+' in the backlog','View',showBacklog);
+  window.Toolkit?.count('pbi-add-to-backlog');
+}
+function editStory(id){
+  if(id===state.id){ toTop(); return; }
+  const kept=!state.id&&hasContent(state); if(kept) putInBacklog(); // never lose a half-written story
+  openStory(backlog.find(b=>b.id===id)); toTop();
+  if(kept) toast('Your unfinished story is now in the backlog too');
+}
+function moveStory(id,by){
+  const i=backlog.findIndex(b=>b.id===id), j=i+by; if(j<0||j>=backlog.length) return;
+  [backlog[i],backlog[j]]=[backlog[j],backlog[i]]; save(); renderBacklog();
+  document.querySelector(`[data-story="${id}"] [data-do="${by<0?'up':'down'}"]`)?.focus();
+}
+function removeStory(id){
+  const i=backlog.findIndex(b=>b.id===id), gone=backlog[i], open=state.id===id;
+  backlog.splice(i,1); if(open) openStory(nextStory()); else { save(); renderBacklog(); }
+  toast('Removed “'+titleOf(gone).slice(0,40)+'”','Undo',()=>{ backlog.splice(i,0,gone); save(); renderBacklog(); });
+}
+function clearBacklog(){
+  if(!confirm('Remove all '+plural(backlog.length,'story')+' from the backlog? This cannot be undone.')) return;
+  backlog=[]; if(state.id) openStory(nextStory()); else { save(); renderBacklog(); }
+}
+function clearStory(){
+  if(state.id||!hasContent(state)||confirm('Clear this story? It is not in the backlog yet.')){ openStory(nextStory()); toTop(); }
+}
+function showBacklog(){ document.getElementById('backlog').scrollIntoView({behavior:calm()}); }
+function renderBacklog(){
+  const n=backlog.length, at=backlog.findIndex(b=>b.id===state.id);
+  document.getElementById('backlogBtn').textContent='📚 Backlog'+(n?' ('+n+')':'');
+  const clear=document.getElementById('clearBtn'); clear.textContent=state.id?'New story':'Clear'; clear.className='btn '+(state.id?'btn-ghost':'btn-danger');
+  document.querySelectorAll('.js-add').forEach(b=>{ b.textContent=state.id?'Done, start a new story':'+ Add to backlog'; b.disabled=!hasContent(state); });
+  document.querySelectorAll('.edit-note').forEach(e=>e.textContent=state.id?`Editing story ${at+1} of ${n}. Changes save as you type.`:'');
+  document.getElementById('jiraBtn').hidden=document.getElementById('blClear').hidden=!n;
+  const pts=backlog.reduce((a,b)=>a+(parseFloat(b.points)||0),0), ready=backlog.filter(b=>scoreOf(b)>=80).length;
+  document.getElementById('blHead').textContent='📚 Backlog'+(n?`: ${plural(n,'story')}${pts?', '+plural(pts,'point'):''}`:'');
+  document.getElementById('blBody').innerHTML=!n
+    ?'<div class="bl-empty">Nothing here yet. Write a story and choose “Add to backlog”. When you have a few, export them all in one file that Jira can import.</div>'
+    :`<ol class="bl-list">${backlog.map((b,i)=>{ const [word,look]=verdictOf(b), text=storyText(b);
+      return `<li class="bl-item ${b.id===state.id?'current':''}" data-story="${esc(b.id)}">
+        <span class="bl-no">${i+1}</span>
+        <button type="button" class="bl-main" data-do="edit"><span class="bl-title">${esc(titleOf(b))}</span><span class="bl-sub">${esc([b.ref,b.type,b.priority&&b.priority+' priority',acCount(b)?plural(acCount(b),b.acMode==='gherkin'?'scenario':'criterion').replace('criterions','criteria'):'no acceptance criteria'].filter(Boolean).join(', '))}</span></button>
+        <span class="bl-chip ${look}">${text?word:'No story text'}</span>
+        <span class="bl-pts">${b.points!==''?esc(b.points)+' <small>pts</small>':'<small>no points</small>'}</span>
+        <span class="bl-tools">
+          <button class="btn btn-ghost" data-do="up" aria-label="Move up" ${i?'':'disabled'}>▲</button>
+          <button class="btn btn-ghost" data-do="down" aria-label="Move down" ${i<n-1?'':'disabled'}>▼</button>
+          <button class="btn btn-ghost" data-do="edit">Edit</button>
+          <button class="btn btn-danger" data-do="remove" aria-label="Remove">✕</button>
+        </span>
+      </li>`; }).join('')}</ol>
+      <div class="bl-foot">${ready===n?'All of them look ready.':`${ready} of ${n} look ready.`} The backlog is saved in this browser only, so export it before you clear your browsing data.
+        <details id="jiraHelp" ${jiraHelpOpen?'open':''}><summary>How to import the file into Jira</summary>
+          <ol>
+            <li>In Jira, open <b>Filters</b>, then <b>Search work items</b>.</li>
+            <li>Choose <b>•••</b>, then <b>Import work items from CSV</b>, and pick the file.</li>
+            <li>Choose your space, then match each column to the Jira field with the same name. Match Story Points to whichever points field your space uses.</li>
+            <li>Leave <b>Map field value</b> unticked for Description, or Jira may join the lines together.</li>
+            <li>Choose <b>Validate</b>, then <b>Begin import</b>.</li>
+          </ol>
+          If you can't see the import option, you need permission to make bulk changes. ${n>250?'Jira takes 250 rows per file unless you are an admin, so this export comes as '+Math.ceil(n/250)+' files.':'Try it with one or two stories first.'}
+        </details>
+      </div>`;
+}
+let jiraHelpOpen=false;
+document.getElementById('blBody').addEventListener('toggle',e=>{ if(e.target.id==='jiraHelp') jiraHelpOpen=e.target.open; },true);
+document.getElementById('blBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-do]'); if(!b) return;
+  const id=b.closest('[data-story]').dataset.story;
+  ({edit:()=>editStory(id),up:()=>moveStory(id,-1),down:()=>moveStory(id,1),remove:()=>removeStory(id)})[b.dataset.do]();
+});
+
+// One row per story. *bold* and "* " bullets are Jira's own markup and still read fine as plain text.
+function jiraDescription(s){
+  const L=[storyText(s)];
+  const ac=s.acMode==='gherkin'
+    ?s.acGherkin.filter(filled).map((a,i)=>[`*${(a.name||'').trim()||'Scenario '+(i+1)}*`,...[['Given',a.given],['When',a.when],['Then',a.then]].filter(x=>x[1]&&x[1].trim()).map(([k,v])=>`* ${k} ${v.trim()}`)].join('\n'))
+    :[s.acChecklist.filter(c=>c.text&&c.text.trim()).map(c=>'* '+c.text.trim()).join('\n')].filter(Boolean);
+  if(ac.length) L.push('*Acceptance criteria*',...ac);
+  if(s.notes.trim()) L.push('*Notes and open questions*',s.notes.trim());
+  return L.filter(Boolean).join('\n\n');
+}
+const labelsOf=s=>[...new Set(s.labels.split(',').map(l=>l.trim().replace(/\s+/g,'-')).filter(Boolean))]; // Jira labels can't hold spaces
+function jiraCSV(list){
+  const most=Math.max(0,...list.map(s=>labelsOf(s).length)), any=k=>list.some(s=>String(s[k]).trim());
+  const cols=[['Summary',s=>titleOf(s).replace(/\s+/g,' ').slice(0,255)],['Work type',s=>s.type],['Description',jiraDescription]];
+  if(any('priority')) cols.push(['Priority',s=>s.priority]);
+  if(any('points')) cols.push(['Story Points',s=>s.points]);
+  for(let i=0;i<most;i++) cols.push(['Labels',s=>labelsOf(s)[i]||'']); // Jira wants one column per label
+  if(any('ref')) cols.push(['Reference',s=>s.ref.trim()]);
+  const cell=v=>'"'+String(v??'').replace(/\r\n?/g,'\n').replace(/"/g,'""')+'"';
+  return [cols.map(c=>c[0]).join(','),...list.map(s=>cols.map(c=>cell(c[1](s))).join(','))].join('\r\n')+'\r\n';
+}
+function exportJira(){
+  if(!backlog.length) return;
+  const day=new Date().toLocaleDateString('en-CA'), files=Math.ceil(backlog.length/250);
+  for(let f=0;f<files;f++){
+    const url=URL.createObjectURL(new Blob([jiraCSV(backlog.slice(f*250,f*250+250))],{type:'text/csv;charset=utf-8'})), a=document.createElement('a');
+    a.href=url; a.download=`backlog-for-jira-${day}${files>1?'-'+(f+1):''}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  jiraHelpOpen=true; renderBacklog();
+  toast('✓ '+plural(backlog.length,'story')+' exported. Import steps are under the list');
+  window.Toolkit?.count('pbi-jira-export'); window.Toolkit?.thanks();
 }
 
 // ════════════════════════════════════════
 // OUTPUT (markdown / pdf / word)
 // ════════════════════════════════════════
+const metaLine=()=>[state.type!=='Story'&&'Type: '+state.type,state.priority&&'Priority: '+state.priority,state.points!==''&&'Story points: '+state.points,labelsOf(state).length&&'Labels: '+labelsOf(state).join(', ')].filter(Boolean).join('. ');
 function buildMarkdown(){
   const L=[];
   const head=[state.ref,state.title].filter(Boolean).join(' — ');
   L.push('# '+(head||'User Story'));
   L.push('');
+  if(metaLine()){ L.push(metaLine()); L.push(''); }
   L.push('## Story'); L.push(storyText()||'_(empty)_'); L.push('');
   L.push('## Acceptance Criteria');
   if(state.acMode==='gherkin'){
@@ -700,7 +945,11 @@ function copyOut(){
   navigator.clipboard?.writeText(md).then(()=>toast('✓ Copied as Markdown'),()=>fallbackCopy(md));
 }
 function fallbackCopy(t){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');toast('✓ Copied');}catch{alert(t);} document.body.removeChild(ta); }
-function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.style.display='block'; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display='none',2400); }
+function toast(m,action,run){
+  const el=document.getElementById('toast'); el.textContent=m; el.style.display='flex';
+  if(action){ const b=document.createElement('button'); b.type='button'; b.textContent=action; b.onclick=()=>{ el.style.display='none'; run(); }; el.append(b); }
+  clearTimeout(el._t); el._t=setTimeout(()=>el.style.display='none',action?7000:3000);
+}
 
 function exportPDF(){
   const md=buildMarkdown(); const w=window.open('','_blank');
@@ -733,6 +982,7 @@ function exportWord(){
     const kids=[];
     const head=[state.ref,state.title].filter(Boolean).join(' — ')||'User Story';
     kids.push(new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun(head)]}));
+    if(metaLine()) kids.push(new Paragraph({children:[new TextRun(metaLine())]}));
     kids.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun('Story')]}));
     kids.push(new Paragraph({children:[new TextRun(storyText()||'(empty)')]}));
     kids.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun('Acceptance Criteria')]}));
@@ -764,11 +1014,6 @@ function exportWord(){
 
 function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML.replace(/"/g,'&quot;'); }
 
-function resetAll(){
-  state={ storyMode:'template', acMode:'gherkin', ref:'',title:'',role:'',want:'',benefit:'',freeText:'',acGherkin:[],acChecklist:[],notes:'',dorManual:{} };
-  localStorage.removeItem('pbiRefinement'); hydrate(); evaluate();
-}
-
 // ════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════
@@ -780,13 +1025,14 @@ function hydrate(){
   document.getElementById('t-benefit').value=state.benefit||'';
   document.getElementById('freeText').value=state.freeText||'';
   document.getElementById('notes').value=state.notes||'';
+  for(const k of ['type','priority','points','labels']) document.getElementById('s-'+k).value=state[k]??'';
   setStoryMode(state.storyMode||'template');
   document.getElementById('ac-gherkin').classList.toggle('on',state.acMode==='gherkin');
   document.getElementById('ac-checklist').classList.toggle('on',state.acMode==='checklist');
   renderPatterns(); renderAc();
 }
 function init(){
-  try { load(); initTabs(); hydrate(); evaluate(); }
+  try { load(); initTabs(); hydrate(); evaluate(); clearTimeout(saveTimer); saveTimer=null; showLz('ready'); } // opening the page is not a change
   catch(e){ console.error('Init failed:',e); document.getElementById('flags').innerHTML='<div class="flag flag-warn"><span class="flag-icon">⚠️</span><span>Something went wrong loading the page. Try a hard refresh (Ctrl/Cmd+Shift+R). If it persists, click Clear to reset.</span></div>'; }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
