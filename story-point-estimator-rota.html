@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Score a story on five factors and get a suggested story point value. Free, no sign-up.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://free-scrum-help.github.io/Scrum-Tools/story-point-estimator-rota.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scrum Toolkit">
+<meta property="og:title" content="Story point estimator for product work">
+<meta property="og:description" content="Score a story on five factors and get a suggested story point value. Free, no sign-up.">
+<meta property="og:url" content="https://free-scrum-help.github.io/Scrum-Tools/story-point-estimator-rota.html">
+<meta property="og:image" content="https://free-scrum-help.github.io/Scrum-Tools/assets/share-home.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>Story Point Estimator (Product) · Scrum Toolkit</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="assets/fonts.css" rel="stylesheet">
+<script src="assets/theme.js"></script>
 <style>
 :root {
   --navy-900: #080E1A;
@@ -16,14 +29,25 @@
   --orange-dim: rgba(255,106,26,0.15);
   --text-primary: #F0F4FF;
   --text-secondary: #8BA0C4;
-  --text-tertiary: #7A8CA8;
-  --border: rgba(255,255,255,0.07);
-  --border-strong: rgba(255,255,255,0.13);
+  --text-tertiary: #92A3BD;
+  --border: rgb(var(--fg,255 255 255) / 0.07);
+  --border-strong: rgb(var(--fg,255 255 255) / 0.13);
   --green: #22C97A;
   --amber: #F5A623;
   --red: #FF5252;
   --r: 8px;
   --r-lg: 14px;
+}
+/* Light mode. The palette above is dark mode. */
+html[data-theme=light] {
+  --tip:#B33A06;
+  --fg:20 33 58; --card:255 255 255; --bar:255 255 255; --ink:20 33 58; --veil:243 246 250; --tint:46%;
+  --border:rgb(20 33 58 / .16); --border-strong:rgb(20 33 58 / .26);
+  --orange:#B33A06; --orange-hot:#C24409; --orange-dim:rgb(191 64 10 / .10); --orange-glow:none;
+  --teal:#00766A; --blue:#1C5DB8; --purple:#6A48C9; --green:#12774A; --amber:#8A5800; --red:#BE2A2A;
+  --green-fill:#2AA56B; --amber-fill:#E09A1A; --red-fill:#DB4B4B;
+  --navy-900:#FFFFFF; --navy-800:#F2F5F9; --navy-700:#FFFFFF; --navy-600:#EDF1F6; --navy-500:#DCE3EC;
+  --text-primary:#14213A; --text-secondary:#43516A; --text-tertiary:#56647B;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color:var(--text-primary); min-height:100vh; }
@@ -42,10 +66,10 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .save-lz.saved { color:var(--green); border-color:rgba(34,201,122,0.3); }
 .btn { font-family:'IBM Plex Sans',sans-serif; font-size:0.78rem; font-weight:600; padding:6px 14px; border-radius:6px; border:none; cursor:pointer; transition:all 0.15s; display:inline-flex; align-items:center; gap:5px; }
 .btn-primary { background:var(--orange); color:white; }
-.btn-primary:hover { background:#FF7E3D; }
+.btn-primary:hover { background:var(--orange-hot,#FF7E3D); }
 .btn-primary:disabled { opacity:0.3; cursor:not-allowed; }
-.btn-ghost { background:rgba(255,255,255,0.06); color:var(--text-secondary); border:1px solid var(--border); }
-.btn-ghost:hover { background:rgba(255,255,255,0.1); color:var(--text-primary); }
+.btn-ghost { background:rgb(var(--fg,255 255 255) / 0.06); color:var(--text-secondary); border:1px solid var(--border); }
+.btn-ghost:hover { background:rgb(var(--fg,255 255 255) / 0.1); color:var(--text-primary); }
 .btn-danger { background:rgba(255,82,82,0.08); color:var(--red); border:1px solid rgba(255,82,82,0.18); }
 .btn-danger:hover { background:rgba(255,82,82,0.16); }
 
@@ -75,7 +99,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .matrix-table tbody tr:last-child td { border-bottom:none; }
 
 .opt-btn { display:inline-flex; flex-direction:column; align-items:center; gap:4px; width:88px; padding:11px 6px; border-radius:var(--r); border:1.5px solid var(--border-strong); background:var(--navy-600); cursor:pointer; transition:all 0.15s; font-family:'IBM Plex Sans',sans-serif; }
-.opt-btn:hover { border-color:rgba(255,255,255,0.22); background:var(--navy-500); }
+.opt-btn:hover { border-color:rgb(var(--fg,255 255 255) / 0.22); background:var(--navy-500); }
 .opt-btn.sel-low  { background:rgba(34,201,122,0.1);  border-color:rgba(34,201,122,0.45); }
 .opt-btn.sel-med  { background:rgba(245,166,35,0.1);  border-color:rgba(245,166,35,0.45); }
 .opt-btn.sel-high { background:rgba(255,82,82,0.1);   border-color:rgba(255,82,82,0.45);  }
@@ -113,7 +137,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .res-pts { font-family:'Outfit',sans-serif; font-size:2.6rem; font-weight:800; color:var(--text-tertiary); line-height:1; transition:all 0.25s; }
 .result-block.lit .res-pts { color:var(--orange); }
 .res-name { font-size:0.7rem; color:var(--text-tertiary); transition:color 0.25s; }
-.result-block.lit .res-name { color:rgba(255,106,26,0.65); }
+.result-block.lit .res-name { color:var(--orange); }
 
 /* Override */
 .override-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:12px 20px; background:var(--navy-900); border-top:1px solid var(--border); border-radius:0 0 var(--r-lg) var(--r-lg); }
@@ -132,7 +156,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .h-table th { padding:9px 18px; font-size:0.63rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-tertiary); text-align:left; border-bottom:1px solid var(--border); }
 .h-table td { padding:11px 18px; font-size:0.84rem; border-bottom:1px solid var(--border); color:var(--text-secondary); vertical-align:middle; }
 .h-table tbody tr:last-child td { border-bottom:none; }
-.h-table tbody tr:hover td { background:rgba(255,255,255,0.015); }
+.h-table tbody tr:hover td { background:rgb(var(--fg,255 255 255) / 0.015); }
 .td-ref { color:var(--orange); font-size:0.7rem; font-weight:600; letter-spacing:0.04em; white-space:nowrap; }
 .td-title { color:var(--text-primary); font-weight:500; }
 .td-tag { display:inline-flex; padding:2px 8px; border-radius:10px; font-size:0.67rem; font-weight:600; white-space:nowrap; }
@@ -145,7 +169,13 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .h-foot-total { font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:800; color:var(--orange); }
 .h-empty { padding:28px; font-size:0.84rem; color:var(--text-tertiary); text-align:center; }
 
+a.logo { text-decoration:none; color:inherit; }
 @media (max-width:680px) {
+  .header { height:auto; flex-wrap:wrap; gap:8px; padding:10px 14px; }
+  .hdr-right { flex-wrap:wrap; }
+  .matrix-card,.history-card { overflow-x:auto; }
+  .matrix-table th,.matrix-table td { padding-left:6px; padding-right:6px; }
+  .breakdown { flex-wrap:wrap; }
   .page { padding:16px 12px 60px; }
   .matrix-table thead th:not(:first-child) { width:80px; }
   .opt-btn { width:70px; padding:9px 3px; }
@@ -158,10 +188,10 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 <body>
 
 <div class="header">
-  <div class="logo">
+  <a class="logo" href="index.html" title="All free tools">
     <div class="logo-pip"></div>
     Scrum<em>Toolkit</em> / Story Point Estimator · Product
-  </div>
+  </a>
   <div class="hdr-right">
     <span class="save-lz" id="saveLz">Ready</span>
     <button class="btn btn-ghost" onclick="exportData()">Export</button>
@@ -177,7 +207,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
   <div class="story-bar">
     <div class="field field-ref">
       <label>Jira Ref</label>
-      <input type="text" id="storyRef" placeholder="e.g. ROT-142" oninput="triggerSave()" />
+      <input type="text" id="storyRef" placeholder="e.g. ABC-142" oninput="triggerSave()" />
     </div>
     <div class="field field-title">
       <label>Story Title</label>
@@ -435,7 +465,7 @@ function renderHistory() {
     <tbody>${rows}</tbody>
   </table>
   <div class="h-foot">
-    <span class="h-foot-lbl">Session total &nbsp;<span style="font-size:0.62rem;opacity:0.5;">* = manually overridden</span></span>
+    <span class="h-foot-lbl">Session total &nbsp;<span style="font-size:0.62rem;">* = manually overridden</span></span>
     <span class="h-foot-total">${total} pts</span>
   </div>`;
 }
@@ -463,5 +493,6 @@ function resetAll() {
 
 init();
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>

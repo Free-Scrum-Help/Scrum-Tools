@@ -1,18 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Check a user story against INVEST and a Definition of Ready, and write its acceptance criteria. Free, no sign-up.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://free-scrum-help.github.io/Scrum-Tools/pbi-refinement.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scrum Toolkit">
+<meta property="og:title" content="Is this story ready?">
+<meta property="og:description" content="Check a user story against INVEST and a Definition of Ready, and write its acceptance criteria. Free, no sign-up.">
+<meta property="og:url" content="https://free-scrum-help.github.io/Scrum-Tools/pbi-refinement.html">
+<meta property="og:image" content="https://free-scrum-help.github.io/Scrum-Tools/assets/share-home.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>PBI Refinement — Story Readiness</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="assets/fonts.css" rel="stylesheet">
+<script src="assets/theme.js"></script>
 <style>
 :root {
   --navy-900:#080E1A; --navy-800:#0D1829; --navy-700:#132038; --navy-600:#1A2A48; --navy-500:#243659;
   --orange:#FF6A1A; --orange-dim:rgba(255,106,26,0.15);
-  --text-primary:#F0F4FF; --text-secondary:#8BA0C4; --text-tertiary:#7A8CA8;
-  --border:rgba(255,255,255,0.07); --border-strong:rgba(255,255,255,0.13);
+  --text-primary:#F0F4FF; --text-secondary:#8BA0C4; --text-tertiary:#92A3BD;
+  --border:rgb(var(--fg,255 255 255) / 0.07); --border-strong:rgb(var(--fg,255 255 255) / 0.13);
   --green:#22C97A; --amber:#F5A623; --red:#FF5252; --blue:#5B9BF5;
   --r:8px; --r-lg:14px;
+}
+/* Light mode. The palette above is dark mode. */
+html[data-theme=light] {
+  --tip:#B33A06;
+  --flag-amber:#7A4E00; --flag-blue:#1C4F9A; --flag-green:#0F6540;
+  --fg:20 33 58; --card:255 255 255; --bar:255 255 255; --ink:20 33 58; --veil:243 246 250; --tint:46%;
+  --border:rgb(20 33 58 / .16); --border-strong:rgb(20 33 58 / .26);
+  --orange:#B33A06; --orange-hot:#C24409; --orange-dim:rgb(191 64 10 / .10); --orange-glow:none;
+  --teal:#00766A; --blue:#1C5DB8; --purple:#6A48C9; --green:#12774A; --amber:#8A5800; --red:#BE2A2A;
+  --green-fill:#2AA56B; --amber-fill:#E09A1A; --red-fill:#DB4B4B;
+  --navy-900:#FFFFFF; --navy-800:#F2F5F9; --navy-700:#FFFFFF; --navy-600:#EDF1F6; --navy-500:#DCE3EC;
+  --text-primary:#14213A; --text-secondary:#43516A; --text-tertiary:#56647B;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color:var(--text-primary); min-height:100vh; }
@@ -28,16 +53,17 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .save-lz.saved { color:var(--green); border-color:rgba(34,201,122,0.3); }
 .btn { font-family:'IBM Plex Sans',sans-serif; font-size:0.78rem; font-weight:600; padding:6px 14px; border-radius:6px; border:none; cursor:pointer; transition:all 0.15s; display:inline-flex; align-items:center; gap:5px; }
 .btn-primary { background:var(--orange); color:white; }
-.btn-primary:hover { background:#FF7E3D; }
-.btn-ghost { background:rgba(255,255,255,0.06); color:var(--text-secondary); border:1px solid var(--border); }
-.btn-ghost:hover { background:rgba(255,255,255,0.1); color:var(--text-primary); }
+.btn-primary:hover { background:var(--orange-hot,#FF7E3D); }
+.btn-ghost { background:rgb(var(--fg,255 255 255) / 0.06); color:var(--text-secondary); border:1px solid var(--border); }
+.btn-ghost:hover { background:rgb(var(--fg,255 255 255) / 0.1); color:var(--text-primary); }
 .btn-danger { background:rgba(255,82,82,0.08); color:var(--red); border:1px solid rgba(255,82,82,0.18); }
 .btn-danger:hover { background:rgba(255,82,82,0.16); }
 .btn-small { padding:4px 10px; font-size:0.72rem; }
 
 .page { max-width:1080px; margin:0 auto; padding:24px 24px 80px; }
 .layout { display:grid; grid-template-columns:1fr 340px; gap:20px; align-items:start; }
-@media (max-width:880px){ .layout{ grid-template-columns:1fr; } }
+@media (max-width:880px){ .layout{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:680px){ .header{ height:auto; flex-wrap:wrap; gap:8px; padding:10px 14px; position:static; } .hdr-right{ flex-wrap:wrap; } .page{ padding:16px 12px 40px; } .card-head{ flex-wrap:wrap; } }
 
 .card { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; margin-bottom:20px; }
 .card-head { padding:14px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
@@ -85,14 +111,14 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 /* Readiness sidebar */
 .sticky-side { position:sticky; top:72px; }
 .score-ring { display:flex; flex-direction:column; align-items:center; padding:8px 0 4px; }
-.ring-num { font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:700; line-height:1; opacity:0.75; }
+.ring-num { font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:700; line-height:1; opacity:0.95; }
 .ring-label { font-size:0.72rem; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.08em; margin-top:4px; font-weight:700; }
 .ring-verdict { font-family:'Outfit',sans-serif; font-size:1.5rem; font-weight:800; margin-top:2px; padding:6px 18px; border-radius:14px; letter-spacing:-0.01em; }
 .dor-note { font-size:0.72rem; color:var(--text-tertiary); line-height:1.55; padding:10px 12px; background:rgba(255,190,69,0.06); border:1px solid rgba(255,190,69,0.18); border-radius:8px; margin-bottom:12px; }
 .split-intro { font-size:0.74rem; color:var(--text-tertiary); line-height:1.55; margin-bottom:10px; }
 .split-intro em { color:var(--text-secondary); font-style:normal; font-weight:600; }
 .split-list { display:flex; flex-direction:column; gap:7px; }
-.split-item { padding:9px 11px; background:rgba(255,255,255,0.025); border:1px solid var(--border); border-radius:8px; }
+.split-item { padding:9px 11px; background:rgb(var(--fg,255 255 255) / 0.025); border:1px solid var(--border); border-radius:8px; }
 .split-name { font-size:0.78rem; font-weight:700; color:var(--text-primary); margin-bottom:2px; }
 .split-desc { font-size:0.72rem; color:var(--text-tertiary); line-height:1.5; }
 .split-eg { font-size:0.71rem; color:var(--text-secondary); line-height:1.5; margin-top:4px; font-style:italic; }
@@ -105,9 +131,9 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 
 .check-list { display:flex; flex-direction:column; gap:2px; }
 .check-row { display:flex; align-items:flex-start; gap:9px; padding:8px 6px; border-radius:6px; cursor:pointer; transition:background 0.15s; }
-.check-row:hover { background:rgba(255,255,255,0.02); }
+.check-row:hover { background:rgb(var(--fg,255 255 255) / 0.02); }
 .check-box { width:18px; height:18px; border-radius:5px; border:1.5px solid var(--border-strong); flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; transition:all 0.15s; }
-.check-row.done .check-box { background:var(--green); border-color:var(--green); color:white; }
+.check-row.done .check-box { background:var(--green-fill,var(--green)); border-color:var(--green); color:white; }
 .check-row.auto .check-box { background:var(--blue); border-color:var(--blue); color:white; }
 .check-text { font-size:0.82rem; line-height:1.4; }
 .check-row.done .check-text { color:var(--text-secondary); }
@@ -116,9 +142,9 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 
 .flags { display:flex; flex-direction:column; gap:7px; }
 .flag { display:flex; align-items:flex-start; gap:8px; padding:9px 11px; border-radius:7px; font-size:0.78rem; line-height:1.4; }
-.flag-warn { background:rgba(245,166,35,0.08); border:1px solid rgba(245,166,35,0.2); color:#f5c97a; }
-.flag-info { background:rgba(91,155,245,0.08); border:1px solid rgba(91,155,245,0.2); color:#a9c9f7; }
-.flag-good { background:rgba(34,201,122,0.08); border:1px solid rgba(34,201,122,0.2); color:#7fdcae; }
+.flag-warn { background:rgba(245,166,35,0.08); border:1px solid rgba(245,166,35,0.2); color:var(--flag-amber,#f5c97a); }
+.flag-info { background:rgba(91,155,245,0.08); border:1px solid rgba(91,155,245,0.2); color:var(--flag-blue,#a9c9f7); }
+.flag-good { background:rgba(34,201,122,0.08); border:1px solid rgba(34,201,122,0.2); color:var(--flag-green,#7fdcae); }
 .flag-icon { flex-shrink:0; }
 .section-sub { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-tertiary); margin:4px 0 10px; }
 
@@ -246,7 +272,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 </div>
 
 <div class="mini-toast" id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.js" async></script>
+<script src="assets/vendor/docx-8.5.0.js" async></script>
 <script>
 // ════════════════════════════════════════
 // STATE
@@ -517,8 +543,8 @@ function renderInvest(ctx){
     const h=hints[it.k];
     const dot = h==='good'?'✓':h==='warn'?'!':'';
     const cls = h==='good'?'done':'';
-    const box = h==='good'?'<div class="check-box done" style="background:var(--green);border-color:var(--green)">✓</div>'
-              : h==='warn'?'<div class="check-box" style="background:var(--amber);border-color:var(--amber);color:#0D1829">!</div>'
+    const box = h==='good'?'<div class="check-box done" style="background:var(--green-fill,var(--green));border-color:var(--green)">✓</div>'
+              : h==='warn'?'<div class="check-box" style="background:var(--amber-fill,var(--amber));border-color:var(--amber);color:#0D1829">!</div>'
               : '<div class="check-box"></div>';
     return `<div class="check-row ${cls}" style="cursor:default">
       ${box}
@@ -604,7 +630,7 @@ function mdToHtml(md){
 function fmtInline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[x\]/g,'☑').replace(/\[ \]/g,'☐'); }
 
 function exportWord(){
-  if(typeof docx==='undefined'){ toast('Word export needs internet — copying Markdown instead'); copyOut(); return; }
+  if(typeof docx==='undefined'){ toast('Word export is still loading, so this was copied as text instead'); copyOut(); return; }
   try{
     const {Document,Packer,Paragraph,TextRun,HeadingLevel}=docx;
     const kids=[];
@@ -669,5 +695,6 @@ function init(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>
