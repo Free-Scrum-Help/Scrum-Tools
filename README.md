@@ -39,3 +39,7 @@ Bank holidays live in `bank-holidays.json`. Dates for 2029 and 2030 are worked o
 Each page has a content security policy that stops it sending data anywhere except the visit counter. Shared plans are packed into the part of the link after `#`, which browsers don't send to servers.
 
 Page width, header, footer line-up and the side panel are shared by every tool. They live in `assets/frame.css`, so change them there, not in each page.
+
+## Story readiness backlog
+
+Stories are kept in the browser under `pbiBacklog` (the list) and `pbiRefinement` (the one being written). “Export for Jira” writes one row per story, using Jira's own markup in the description and one `Labels` column per label. Jira takes 250 rows per file from people who aren't admins, so longer backlogs come out as several files.
