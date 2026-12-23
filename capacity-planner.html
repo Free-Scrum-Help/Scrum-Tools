@@ -17,12 +17,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Sprint Capacity Planner: leave, part-time and UK bank holidays</title>
 <link href="assets/fonts.css" rel="stylesheet">
+<script src="assets/theme.js"></script>
 <style>
   :root {
     --navy-900: #060D1A;
     --navy-800: #0B1628;
     --navy-700: #0F1F38;
-    --border: rgba(255,255,255,0.07);
+    --border: rgb(var(--fg,255 255 255) / 0.07);
     --orange: #FF721E;
     --orange-hot: #FF9147;
     --orange-dim: rgba(255,114,30,0.15);
@@ -30,8 +31,8 @@
     --teal: #00C9A7;
     --teal-dim: rgba(0,201,167,0.12);
     --text: #F0F4FF;
-    --text-secondary: rgba(240,244,255,0.6);
-    --text-muted: rgba(240,244,255,0.50);
+    --text-secondary: rgb(var(--ink,240 244 255) / 0.6);
+    --text-muted: rgb(var(--ink,240 244 255) / 0.50);
     --green: #22D17B;
     --green-dim: rgba(34,209,123,0.12);
     --amber: #FFBE45;
@@ -45,6 +46,20 @@
     --radius: 12px;
     --radius-lg: 18px;
   }
+/* Light mode. The palette above is dark mode. */
+html[data-theme=light] {
+  --avatar-ink:#0B1628;
+  --tip:#B33A06;
+  --fg:20 33 58; --card:255 255 255; --bar:255 255 255; --ink:20 33 58; --veil:243 246 250; --tint:46%;
+  --border:rgb(20 33 58 / .16); --border-strong:rgb(20 33 58 / .26);
+  --orange:#B33A06; --orange-hot:#C24409; --orange-dim:rgb(191 64 10 / .10); --orange-glow:none;
+  --teal:#00766A; --blue:#1C5DB8; --purple:#6A48C9; --green:#12774A; --amber:#8A5800; --red:#BE2A2A;
+  --green-fill:#2AA56B; --amber-fill:#E09A1A; --red-fill:#DB4B4B;
+  --navy-900:#F2F5F9; --navy-800:#FFFFFF; --navy-700:#FFFFFF;
+  --teal-dim:rgb(0 118 106 / .10); --green-dim:rgb(18 119 74 / .11); --amber-dim:rgb(224 154 26 / .16); --red-dim:rgb(190 42 42 / .09);
+  --text:#14213A; --text-secondary:#43516A; --text-muted:#56647B;
+  --mobile-color:#1C5DB8;
+}
   * { margin:0; padding:0; box-sizing:border-box; }
   body {
     font-family: 'IBM Plex Sans', sans-serif;
@@ -71,7 +86,7 @@
   /* ── Header ── */
   .header {
     position:sticky; top:0; z-index:100;
-    background:rgba(6,13,26,0.88);
+    background:rgb(var(--bar,6 13 26) / 0.88);
     backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
     border-bottom:1px solid var(--border);
     padding:0 40px;
@@ -93,7 +108,7 @@
   .logo-text .brand span { color:var(--orange); }
   .logo-text .sub { font-size:0.65rem; color:var(--text-muted); font-weight:500; letter-spacing:0.08em; text-transform:uppercase; }
   .sprint-input {
-    background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:8px;
+    background:rgb(var(--fg,255 255 255) / 0.05); border:1px solid var(--border); border-radius:8px;
     color:var(--text); padding:7px 14px; font-family:'IBM Plex Sans',sans-serif;
     font-size:0.82rem; font-weight:500; outline:none; width:155px; transition:all 0.2s;
   }
@@ -102,7 +117,7 @@
   .header-actions { display:flex; gap:8px; align-items:center; }
   .save-badge {
     font-size:0.72rem; font-weight:600; padding:4px 12px; border-radius:20px;
-    background:rgba(255,255,255,0.05); color:var(--text-muted); border:1px solid var(--border); transition:all 0.3s;
+    background:rgb(var(--fg,255 255 255) / 0.05); color:var(--text-muted); border:1px solid var(--border); transition:all 0.3s;
   }
   .save-badge.saving { color:var(--amber); border-color:rgba(255,190,69,0.3); background:var(--amber-dim); }
   .save-badge.saved   { color:var(--green); border-color:rgba(34,209,123,0.3); background:var(--green-dim); }
@@ -113,10 +128,10 @@
     cursor:pointer; transition:all 0.2s; display:inline-flex; align-items:center; gap:6px;
     position:relative; overflow:hidden;
   }
-  .btn::after { content:''; position:absolute; inset:0; background:rgba(255,255,255,0); transition:background 0.2s; }
-  .btn:hover::after { background:rgba(255,255,255,0.06); }
-  .btn-glass { background:rgba(255,255,255,0.06); color:var(--text-secondary); border:1px solid var(--border); }
-  .btn-glass:hover { border-color:rgba(255,255,255,0.15); color:var(--text); }
+  .btn::after { content:''; position:absolute; inset:0; background:rgb(var(--fg,255 255 255) / 0); transition:background 0.2s; }
+  .btn:hover::after { background:rgb(var(--fg,255 255 255) / 0.06); }
+  .btn-glass { background:rgb(var(--fg,255 255 255) / 0.06); color:var(--text-secondary); border:1px solid var(--border); }
+  .btn-glass:hover { border-color:rgb(var(--fg,255 255 255) / 0.15); color:var(--text); }
   .btn-danger-soft { background:transparent; color:var(--red); border:1px solid transparent; padding:4px 9px; font-size:0.78rem; }
   .btn-danger-soft:hover { background:var(--red-dim); border-color:rgba(255,93,93,0.2); }
   .btn-small { padding:5px 12px; font-size:0.75rem; }
@@ -131,15 +146,15 @@
     margin-bottom:-1px; border-radius:10px 10px 0 0; transition:all 0.2s;
     display:flex; align-items:center; gap:10px;
   }
-  .tab-btn:hover { color:var(--text-secondary); background:rgba(255,255,255,0.03); }
-  .tab-btn.active { color:var(--text); background:rgba(255,255,255,0.04); }
+  .tab-btn:hover { color:var(--text-secondary); background:rgb(var(--fg,255 255 255) / 0.03); }
+  .tab-btn.active { color:var(--text); background:rgb(var(--fg,255 255 255) / 0.04); }
   .tab-btn.active.rota    { border-bottom-color:var(--rota-color); }
   .tab-btn.active.mobile  { border-bottom-color:var(--mobile-color); }
   .tab-btn.active.payroll { border-bottom-color:var(--payroll-color); }
   .tab-btn.active.infra   { border-bottom-color:var(--infra-color); }
   .tab-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; transition:box-shadow 0.2s; }
   .tab-btn.active .tab-dot { box-shadow:0 0 8px currentColor; }
-  .tab-count { font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:10px; opacity:0.8; }
+  .tab-count { font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:10px; }
 
   /* ── Main ── */
   .main { max-width:1280px; margin:0 auto; padding:24px 40px 80px; position:relative; z-index:1; }
@@ -152,16 +167,16 @@
 
   /* ── Glass Card ── */
   .glass-card {
-    background:rgba(15,31,56,0.7); backdrop-filter:blur(12px);
+    background:rgb(var(--card,15 31 56) / 0.7); backdrop-filter:blur(12px);
     border:1px solid var(--border); border-radius:var(--radius-lg);
     padding:22px 26px; position:relative; overflow:hidden; transition:border-color 0.3s;
   }
   .glass-card::before {
     content:''; position:absolute; inset:0;
-    background:linear-gradient(135deg,rgba(255,255,255,0.02) 0%,transparent 60%);
+    background:linear-gradient(135deg,rgb(var(--fg,255 255 255) / 0.02) 0%,transparent 60%);
     pointer-events:none;
   }
-  .glass-card:hover { border-color:rgba(255,255,255,0.11); }
+  .glass-card:hover { border-color:rgb(var(--fg,255 255 255) / 0.11); }
   .card-title {
     font-family:'Outfit',sans-serif; font-size:0.75rem; font-weight:700;
     text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted);
@@ -177,7 +192,7 @@
   .field-group { display:flex; flex-direction:column; gap:5px; }
   .field-label { font-size:0.67rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); }
   .field-input {
-    padding:8px 13px; background:rgba(255,255,255,0.05); border:1px solid var(--border);
+    padding:8px 13px; background:rgb(var(--fg,255 255 255) / 0.05); border:1px solid var(--border);
     border-radius:9px; font-family:'IBM Plex Sans',sans-serif; font-size:0.9rem;
     font-weight:600; outline:none; color:var(--text); transition:all 0.2s; width:105px;
   }
@@ -196,7 +211,7 @@
   .toggle input { opacity:0; width:0; height:0; position:absolute; }
   .toggle-track {
     position:absolute; inset:0; border-radius:20px;
-    background:rgba(255,255,255,0.1); border:1px solid var(--border);
+    background:rgb(var(--fg,255 255 255) / 0.1); border:1px solid var(--border);
     transition:all 0.25s; cursor:pointer;
   }
   .toggle input:checked + .toggle-track { background:var(--orange); border-color:var(--orange); box-shadow:0 0 10px rgba(255,114,30,0.4); }
@@ -236,7 +251,7 @@
   }
   .bh-chip.excluded {
     opacity:0.35; text-decoration:line-through;
-    background:rgba(255,255,255,0.03); border-color:rgba(255,255,255,0.08); color:var(--text-muted);
+    background:rgb(var(--fg,255 255 255) / 0.03); border-color:rgb(var(--fg,255 255 255) / 0.08); color:var(--text-muted);
   }
   .bh-chip-toggle {
     width:14px; height:14px; border-radius:3px; border:1px solid currentColor;
@@ -264,13 +279,13 @@
   @keyframes shimmer { 0%{transform:translateX(-100%) skewX(-12deg)} 100%{transform:translateX(300%) skewX(-12deg)} }
   .cap-metric::after {
     content:''; position:absolute; top:0; left:0; width:40%; height:100%;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.025),transparent);
+    background:linear-gradient(90deg,transparent,rgb(var(--fg,255 255 255) / 0.025),transparent);
     animation:shimmer 4s ease-in-out infinite; pointer-events:none;
   }
 
   /* ── Progress ── */
   .progress-wrap { margin-top:16px; }
-  .progress-track { height:5px; background:rgba(255,255,255,0.06); border-radius:10px; overflow:hidden; }
+  .progress-track { height:5px; background:rgb(var(--fg,255 255 255) / 0.06); border-radius:10px; overflow:hidden; }
   .progress-fill { height:100%; border-radius:10px; transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1); position:relative; }
   .progress-fill::after {
     content:''; position:absolute; right:-1px; top:-3px;
@@ -280,15 +295,15 @@
 
   /* ── Members Card ── */
   .members-card {
-    background:rgba(15,31,56,0.7); backdrop-filter:blur(12px);
+    background:rgb(var(--card,15 31 56) / 0.7); backdrop-filter:blur(12px);
     border:1px solid var(--border); border-radius:var(--radius-lg);
     overflow:hidden; margin-bottom:14px; transition:border-color 0.3s;
   }
-  .members-card:hover { border-color:rgba(255,255,255,0.1); }
+  .members-card:hover { border-color:rgb(var(--fg,255 255 255) / 0.1); }
   .members-card-header {
     padding:14px 22px; border-bottom:1px solid var(--border);
     display:flex; align-items:center; justify-content:space-between;
-    background:rgba(255,255,255,0.02);
+    background:rgb(var(--fg,255 255 255) / 0.02);
   }
   .members-card-header-left { display:flex; align-items:center; gap:10px; }
   .role-tag {
@@ -309,17 +324,17 @@
     border-bottom:1px solid var(--border); transition:background 0.15s;
   }
   .member-row:last-child { border-bottom:none; }
-  .member-row:hover { background:rgba(255,255,255,0.02); }
+  .member-row:hover { background:rgb(var(--fg,255 255 255) / 0.02); }
   .member-name-cell { display:flex; align-items:center; gap:10px; font-weight:600; font-size:0.87rem; }
   .avatar {
     width:28px; height:28px; border-radius:7px;
     display:flex; align-items:center; justify-content:center;
     font-family:'Outfit',sans-serif; font-size:0.63rem; font-weight:800;
-    color:white; flex-shrink:0;
+    color:var(--avatar-ink,white); flex-shrink:0;
   }
   .cell-input {
     width:68px; padding:6px 9px;
-    background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:7px;
+    background:rgb(var(--fg,255 255 255) / 0.05); border:1px solid var(--border); border-radius:7px;
     font-family:'Outfit',sans-serif; font-size:0.9rem; font-weight:700;
     text-align:center; outline:none; color:var(--text); transition:all 0.2s;
   }
@@ -335,10 +350,10 @@
   /* ── Add row ── */
   .add-member-row {
     padding:11px 22px; display:flex; align-items:center; gap:10px;
-    background:rgba(255,255,255,0.015); border-top:1px dashed rgba(255,255,255,0.06);
+    background:rgb(var(--fg,255 255 255) / 0.015); border-top:1px dashed rgb(var(--fg,255 255 255) / 0.06);
   }
   .add-input {
-    background:transparent; border:1px dashed rgba(255,255,255,0.1); border-radius:8px;
+    background:transparent; border:1px dashed rgb(var(--fg,255 255 255) / 0.1); border-radius:8px;
     padding:6px 13px; font-family:'IBM Plex Sans',sans-serif; font-size:0.83rem;
     color:var(--text); width:175px; outline:none; transition:all 0.2s;
   }
@@ -346,11 +361,11 @@
   .add-input::placeholder { color:var(--text-muted); }
 
   /* ── Notes ── */
-  .notes-card { background:rgba(15,31,56,0.7); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px 24px; margin-bottom:14px; }
+  .notes-card { background:rgb(var(--card,15 31 56) / 0.7); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px 24px; margin-bottom:14px; }
   .notes-label { font-family:'Outfit',sans-serif; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:10px; }
   .notes-textarea {
     width:100%; min-height:75px; padding:11px 13px;
-    background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:8px;
+    background:rgb(var(--fg,255 255 255) / 0.04); border:1px solid var(--border); border-radius:8px;
     font-family:'IBM Plex Sans',sans-serif; font-size:0.84rem; color:var(--text);
     outline:none; resize:vertical; line-height:1.6; transition:all 0.2s;
   }
@@ -364,9 +379,9 @@
   .chip-hi  { color:var(--green); background:var(--green-dim); border-color:rgba(34,209,123,0.25); }
   .chip-mid { color:var(--amber); background:var(--amber-dim); border-color:rgba(255,190,69,0.25); }
   .chip-lo  { color:var(--red);   background:var(--red-dim);   border-color:rgba(255,93,93,0.25); }
-  .bar-hi  { background:linear-gradient(90deg,var(--green) 0%,#4adeaa 100%); box-shadow:0 0 10px rgba(34,209,123,0.4); }
-  .bar-mid { background:linear-gradient(90deg,var(--amber) 0%,#ffd275 100%); box-shadow:0 0 10px rgba(255,190,69,0.35); }
-  .bar-lo  { background:linear-gradient(90deg,var(--red)   0%,#ff8a8a 100%); box-shadow:0 0 10px rgba(255,93,93,0.35); }
+  .bar-hi  { background:linear-gradient(90deg,var(--green-fill,var(--green)) 0%,#4adeaa 100%); box-shadow:0 0 10px rgba(34,209,123,0.4); }
+  .bar-mid { background:linear-gradient(90deg,var(--amber-fill,var(--amber)) 0%,#ffd275 100%); box-shadow:0 0 10px rgba(255,190,69,0.35); }
+  .bar-lo  { background:linear-gradient(90deg,var(--red-fill,var(--red))   0%,#ff8a8a 100%); box-shadow:0 0 10px rgba(255,93,93,0.35); }
 
   /* ── Sprint days auto/override indicator ── */
   .cell-input-wrap { position:relative; display:inline-flex; align-items:center; gap:4px; }
@@ -385,10 +400,10 @@
   .sprint-period {
     display:flex; align-items:center; gap:10px; flex-wrap:wrap;
     margin-top:14px; padding:10px 14px;
-    background:rgba(255,255,255,0.03); border:1px solid var(--border);
+    background:rgb(var(--fg,255 255 255) / 0.03); border:1px solid var(--border);
     border-radius:9px; transition:all 0.3s;
   }
-  .sprint-period.has-dates { border-color:rgba(255,255,255,0.1); }
+  .sprint-period.has-dates { border-color:rgb(var(--fg,255 255 255) / 0.1); }
   .sprint-period-label {
     font-size:0.67rem; font-weight:700; text-transform:uppercase;
     letter-spacing:0.08em; color:var(--text-muted); white-space:nowrap;
@@ -399,7 +414,7 @@
   .sprint-date-chip {
     font-family:'Outfit',sans-serif; font-size:0.85rem; font-weight:700;
     color:var(--text); padding:3px 11px; border-radius:7px;
-    background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1);
+    background:rgb(var(--fg,255 255 255) / 0.07); border:1px solid rgb(var(--fg,255 255 255) / 0.1);
     white-space:nowrap;
   }
   .sprint-date-arrow {
@@ -432,7 +447,9 @@
   .view-banner-actions { display:flex; gap:8px; flex-wrap:wrap; }
   .ov-scroll { overflow-x:auto; }
   .header-actions .btn, .save-badge { white-space:nowrap; }
-  @media (max-width:1240px) {
+  .logo-text .sub { white-space:nowrap; }
+  html[data-theme=light] input[type="date"]::-webkit-calendar-picker-indicator { filter:none; opacity:.65; }
+  @media (max-width:1340px) {
     .header-inner { height:auto; flex-wrap:wrap; padding:10px 0; gap:10px; }
     .header-actions { flex-wrap:wrap; }
   }
@@ -491,7 +508,7 @@
   /* ── Add-team inline form ── */
   .add-team-form { display:flex; align-items:center; gap:8px; padding:8px 0 0; }
   .add-team-form input {
-    background:rgba(255,255,255,0.06); border:1px solid var(--orange);
+    background:rgb(var(--fg,255 255 255) / 0.06); border:1px solid var(--orange);
     border-radius:8px; color:var(--text); font-family:'Outfit',sans-serif;
     font-size:0.9rem; font-weight:600; padding:7px 12px; width:200px; outline:none;
   }
@@ -500,8 +517,8 @@
   /* ── Empty state ── */
   .empty-state {
     max-width:560px; margin:60px auto; text-align:center;
-    padding:48px 40px; border:1px dashed rgba(255,255,255,0.12);
-    border-radius:var(--radius-lg); background:rgba(15,31,56,0.4);
+    padding:48px 40px; border:1px dashed rgb(var(--fg,255 255 255) / 0.12);
+    border-radius:var(--radius-lg); background:rgb(var(--card,15 31 56) / 0.4);
   }
   .empty-state .empty-icon { font-size:2.6rem; margin-bottom:16px; }
   .empty-state h2 {
@@ -523,7 +540,7 @@
     letter-spacing:-0.02em; display:flex; align-items:center; gap:10px;
   }
   .team-name-edit {
-    background:rgba(255,255,255,0.06); border:1px solid var(--orange);
+    background:rgb(var(--fg,255 255 255) / 0.06); border:1px solid var(--orange);
     border-radius:8px; color:var(--text); font-family:'Outfit',sans-serif;
     font-size:1.1rem; font-weight:800; padding:4px 10px; width:240px; outline:none;
   }
@@ -534,7 +551,7 @@
   .backup-toast {
     position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
     z-index:300; display:flex; align-items:center; gap:14px;
-    background:rgba(15,31,56,0.97); backdrop-filter:blur(16px);
+    background:rgb(var(--card,15 31 56) / 0.97); backdrop-filter:blur(16px);
     border:1px solid rgba(255,190,69,0.35); border-radius:14px;
     padding:14px 18px; box-shadow:0 12px 40px rgba(0,0,0,0.5); max-width:560px;
     animation:toastUp 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
@@ -549,7 +566,7 @@
   /* ── Mini toast (undo / confirmations) ── */
   .mini-toast {
     position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
-    z-index:310; background:rgba(15,31,56,0.97); backdrop-filter:blur(16px);
+    z-index:310; background:rgb(var(--card,15 31 56) / 0.97); backdrop-filter:blur(16px);
     border:1px solid var(--border); border-radius:12px; padding:11px 16px;
     box-shadow:0 12px 40px rgba(0,0,0,0.5); display:flex; align-items:center; gap:12px;
     font-size:0.82rem; animation:toastUp 0.3s ease both;
@@ -558,7 +575,7 @@
 
   /* ── Region selector ── */
   .field-select {
-    padding:8px 13px; background:rgba(255,255,255,0.05); border:1px solid var(--border);
+    padding:8px 13px; background:rgb(var(--fg,255 255 255) / 0.05); border:1px solid var(--border);
     border-radius:9px; font-family:'IBM Plex Sans',sans-serif; font-size:0.85rem;
     font-weight:600; outline:none; color:var(--text); transition:all 0.2s; cursor:pointer;
   }
@@ -568,7 +585,7 @@
 
   /* ── FTE input (CAP-6) ── */
   .fte-input {
-    width:58px; padding:6px 7px; background:rgba(255,255,255,0.05);
+    width:58px; padding:6px 7px; background:rgb(var(--fg,255 255 255) / 0.05);
     border:1px solid var(--border); border-radius:7px;
     font-family:'Outfit',sans-serif; font-size:0.85rem; font-weight:700;
     text-align:center; outline:none; color:var(--text); transition:all 0.2s;
@@ -578,13 +595,13 @@
   /* ── Overview (CAP-2) ── */
   .overview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:20px; }
   .ov-card {
-    background:rgba(15,31,56,0.7); border:1px solid var(--border);
+    background:rgb(var(--card,15 31 56) / 0.7); border:1px solid var(--border);
     border-radius:var(--radius-lg); padding:18px 20px; position:relative; overflow:hidden;
   }
   .ov-card .ov-label { font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:6px; }
   .ov-card .ov-value { font-family:'Outfit',sans-serif; font-size:1.9rem; font-weight:800; line-height:1; letter-spacing:-0.03em; }
   .ov-card .ov-sub { font-size:0.66rem; color:var(--text-muted); margin-top:4px; }
-  .ov-team-table { width:100%; border-collapse:collapse; background:rgba(15,31,56,0.7); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; }
+  .ov-team-table { width:100%; border-collapse:collapse; background:rgb(var(--card,15 31 56) / 0.7); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; }
   .ov-team-table th { font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); text-align:left; padding:12px 18px; border-bottom:1px solid var(--border); }
   .ov-team-table td { padding:12px 18px; border-bottom:1px solid var(--border); font-size:0.86rem; }
   .ov-team-table tr:last-child td { border-bottom:none; }
@@ -769,6 +786,8 @@ function formatBHDate(str) { return parseDateLocal(str).toLocaleDateString('en-G
 const AVATAR_COLORS = ['#FF721E','#00C9A7','#5B9BF5','#A78BFA','#F59E0B','#34D399','#FB7185','#60A5FA','#FBBF24','#6EE7B7'];
 const TEAM_PALETTE  = ['#00C9A7','#5B9BF5','#FF721E','#F472B6','#A78BFA','#22D17B','#FFBE45','#FB7185','#60A5FA','#34D399'];
 const OVERVIEW_ID = '__overview__';
+// Text in a team, person or type colour: used as is on dark, deepened on light so it stays readable.
+const ink=c=>`color-mix(in srgb,${c} var(--tint,100%),#14213A)`;
 
 let state = { sprintName:'', teams:[], activeTeamId:null };
 let autoSaveTimer = null;
@@ -977,7 +996,7 @@ function renderTabs(){
     const count=t.dev.length+t.qa.length;
     return `<button class="tab-btn ${active?'active':''}" style="${active?`border-bottom-color:${t.color}`:''}" onclick="switchTab('${t.id}')">
       <span class="tab-dot" style="background:${t.color};${active?`box-shadow:0 0 8px ${t.color}`:''}"></span>${esc(t.name)}
-      <span class="tab-count" style="background:${rgbaFromHex(t.color,0.12)};color:${t.color}">${count}</span>
+      <span class="tab-count" style="background:${rgbaFromHex(t.color,0.12)};color:${ink(t.color)}">${count}</span>
       <span class="tab-close" title="Delete team" onclick="event.stopPropagation();removeTeam('${t.id}')">✕</span>
     </button>`;
   }).join('');
@@ -1100,7 +1119,7 @@ function renderTeamPanel(t){
 
       <div class="config-row">
         <div class="glass-card">
-          <div class="card-title"><div class="card-title-icon" style="background:${accentDim};color:${accent}">🗓</div>Sprint Configuration</div>
+          <div class="card-title"><div class="card-title-icon" style="background:${accentDim};color:${ink(accent)}">🗓</div>Sprint Configuration</div>
           <div class="config-fields">
             <div class="field-group"><div class="field-label">Start Date</div>
               <input type="date" class="field-input date-w" id="cfg-startDate" oninput="onConfigChange()" /></div>
@@ -1124,7 +1143,7 @@ function renderTeamPanel(t){
           <div class="bh-panel" id="cfg-bhPanel"></div>
         </div>
         <div class="glass-card">
-          <div class="card-title"><div class="card-title-icon" style="background:${accentDim};color:${accent}">📊</div>Estimated Capacity</div>
+          <div class="card-title"><div class="card-title-icon" style="background:${accentDim};color:${ink(accent)}">📊</div>Estimated Capacity</div>
           <div class="capacity-metrics" id="cfg-metrics"></div>
           <div class="progress-wrap">
             <div class="progress-track"><div class="progress-fill bar-hi" id="cfg-bar" style="width:0%"></div></div>
@@ -1160,7 +1179,7 @@ function renderTeamPanel(t){
 function memberCardHTML(role,tag,title,accent,b1,b2){
   return `<div class="members-card">
     <div class="members-card-header"><div class="members-card-header-left">
-      <span class="role-tag" style="color:${accent};border-color:${rgbaFromHex(accent,b1)};background:${rgbaFromHex(accent,b2)}">${tag}</span>
+      <span class="role-tag" style="color:${ink(accent)};border-color:${rgbaFromHex(accent,b1)};background:${rgbaFromHex(accent,b2)}">${tag}</span>
       <span class="role-tag-title">${title}</span></div></div>
     <div class="table-header">
       <div class="th">Member</div><div class="th">Sprint Days</div><div class="th">Leave</div>
@@ -1302,7 +1321,7 @@ function updateCapacity(team){
   if(!team) return;
   const s=teamSummary(team); const color=team.color; const pc=pctClass(s.pct);
   document.getElementById('cfg-metrics').innerHTML=`
-    <div class="cap-metric"><div class="cap-label">Members</div><div class="cap-value" style="color:${color}">${s.members}</div><div class="cap-sub">Dev + QA</div></div>
+    <div class="cap-metric"><div class="cap-label">Members</div><div class="cap-value" style="color:${ink(color)}">${s.members}</div><div class="cap-sub">Dev + QA</div></div>
     <div class="cap-metric"><div class="cap-label">Avail Days</div><div class="cap-value ${pc}">${s.totalAvail}</div><div class="cap-sub">of ${s.totalPossible}</div></div>
     <div class="cap-metric"><div class="cap-label">Bank Hols</div><div class="cap-value" style="color:${s.bhDays>0?'var(--amber)':'var(--text-muted)'}">${s.bhDays}</div><div class="cap-sub">deducted</div></div>
     <div class="cap-metric"><div class="cap-label">Availability</div><div class="cap-value ${pc}">${s.pct}%</div><div class="cap-sub">&nbsp;</div></div>

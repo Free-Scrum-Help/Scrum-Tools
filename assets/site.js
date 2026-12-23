@@ -35,11 +35,11 @@ const COUNTER_CODE = ''; // your GoatCounter code, e.g. 'scrumtoolkit'. Empty = 
   function footer() {
     const css = document.createElement('style');
     css.textContent = `
-      .tk-foot{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:22px 24px 34px;font-size:.8rem;line-height:1.7;color:rgba(240,244,255,.62)}
-      .tk-foot a,.tk-thanks a{color:#FF9147;font-weight:600}
+      .tk-foot{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:22px 24px 34px;font-size:.8rem;line-height:1.7;color:rgb(var(--ink,240 244 255) / .74)}
+      .tk-foot a,.tk-thanks a{color:var(--tip,#FF9147);font-weight:600}
       .tk-foot span{margin-right:18px}
       .tk-thanks{position:fixed;right:16px;bottom:16px;z-index:9000;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);
-        padding:12px 16px;border-radius:10px;background:#0F1F38;border:1px solid rgba(255,145,71,.5);color:#F0F4FF;font-size:.88rem}
+        padding:12px 16px;border-radius:10px;background:var(--navy-700,var(--navy-card,#0F1F38));border:1px solid var(--orange,#FF9147);color:rgb(var(--ink,240 244 255));box-shadow:0 8px 30px rgb(0 0 0 / .25);font-size:.88rem}
       .tk-thanks button{background:none;border:0;color:inherit;font-size:1rem;cursor:pointer;padding:4px}
       @media print{.tk-foot,.tk-thanks{display:none!important}}`;
     document.head.append(css);

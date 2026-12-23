@@ -22,6 +22,10 @@ Both are at the top of `assets/site.js` and apply to every tool.
 Add `?utm_source=linkedin` before any `#` in a link to see which post brought people in, for example
 `capacity-planner.html?utm_source=linkedin#example`.
 
+## Light and dark mode
+
+`assets/theme.js` adds the switch to every tool. It follows the device setting until someone chooses, then remembers the choice across all tools. Each tool has two palettes at the top of its styles: `:root` is dark and `html[data-theme=light]` is light. Use those variables for any new colour. Printing always uses light.
+
 ## Working on it
 
 Changes go on `dev` and are merged to `main` when ready. GitHub Pages publishes `main`.

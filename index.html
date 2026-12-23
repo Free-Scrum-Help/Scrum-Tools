@@ -17,14 +17,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Scrum Toolkit · Free Tools for Agile Teams</title>
 <link href="assets/fonts.css" rel="stylesheet">
+<script src="assets/theme.js"></script>
 <style>
 :root {
   --navy-900: #060D1A;
   --navy-800: #0B1628;
   --navy-700: #0F1F38;
   --navy-600: #152844;
-  --border: rgba(255,255,255,0.07);
-  --border-strong: rgba(255,255,255,0.12);
+  --border: rgb(var(--fg,255 255 255) / 0.07);
+  --border-strong: rgb(var(--fg,255 255 255) / 0.12);
   --orange: #FF721E;
   --orange-hot: #FF9147;
   --orange-dim: rgba(255,114,30,0.14);
@@ -35,8 +36,19 @@
   --green: #22D17B;
   --amber: #FFBE45;
   --text: #F0F4FF;
-  --text-secondary: rgba(240,244,255,0.58);
-  --text-muted: rgba(240,244,255,0.50);
+  --text-secondary: rgb(var(--ink,240 244 255) / 0.58);
+  --text-muted: rgb(var(--ink,240 244 255) / 0.50);
+}
+/* Light mode. The palette above is dark mode. */
+html[data-theme=light] {
+  --tip:#B33A06;
+  --fg:20 33 58; --card:255 255 255; --bar:255 255 255; --ink:20 33 58; --veil:243 246 250; --tint:46%;
+  --border:rgb(20 33 58 / .16); --border-strong:rgb(20 33 58 / .26);
+  --orange:#B33A06; --orange-hot:#C24409; --orange-dim:rgb(191 64 10 / .10); --orange-glow:none;
+  --teal:#00766A; --blue:#1C5DB8; --purple:#6A48C9; --green:#12774A; --amber:#8A5800; --red:#BE2A2A;
+  --green-fill:#2AA56B; --amber-fill:#E09A1A; --red-fill:#DB4B4B;
+  --navy-900:#F2F5F9; --navy-800:#FFFFFF; --navy-700:#FFFFFF; --navy-600:#E9EEF5;
+  --text:#14213A; --text-secondary:#43516A; --text-muted:#56647B;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -80,7 +92,7 @@ body {
 .header {
   position: relative; z-index: 10;
   border-bottom: 1px solid var(--border);
-  background: rgba(6,13,26,0.85);
+  background: rgb(var(--bar,6 13 26) / 0.85);
   backdrop-filter: blur(12px);
   padding: 0 40px;
   height: 60px;
@@ -108,6 +120,7 @@ body {
 .brand span { color: var(--orange); }
 .sub { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
 .header-tag {
+  margin-left: auto; margin-right: 12px;
   font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
   color: var(--text-muted); text-transform: uppercase;
   padding: 4px 10px; border-radius: 20px;
@@ -173,7 +186,7 @@ body {
 
 .tool-card {
   position: relative;
-  background: rgba(15,31,56,0.6);
+  background: rgb(var(--card,15 31 56) / 0.6);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 26px 24px 22px;
@@ -189,7 +202,7 @@ body {
   background: linear-gradient(135deg, rgba(var(--card-rgb), 0.08) 0%, transparent 60%);
   opacity: 0; transition: opacity 0.25s;
 }
-.tool-card:hover { border-color: rgba(255,255,255,0.18); transform: translateY(-3px); }
+.tool-card:hover { border-color: rgb(var(--fg,255 255 255) / 0.18); transform: translateY(-3px); }
 .tool-card:hover::before { opacity: 1; }
 
 /* Per-card accent via CSS custom props */
@@ -233,7 +246,7 @@ body {
 .tool-tag {
   font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
   padding: 2px 8px; border-radius: 6px;
-  background: rgba(255,255,255,0.05); color: var(--text-muted);
+  background: rgb(var(--fg,255 255 255) / 0.05); color: var(--text-muted);
   border: 1px solid var(--border);
 }
 .tool-cta {
@@ -244,14 +257,14 @@ body {
 }
 .tool-cta-label {
   font-size: 0.78rem; font-weight: 600;
-  color: var(--card-accent);
+  color: color-mix(in srgb, var(--card-accent) var(--tint,100%), #14213A);
   transition: gap 0.15s;
 }
 .tool-cta-arrow {
   width: 28px; height: 28px; border-radius: 7px;
-  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  background: rgb(var(--fg,255 255 255) / 0.05); border: 1px solid var(--border);
   display: flex; align-items: center; justify-content: center;
-  font-size: 0.8rem; color: var(--card-accent);
+  font-size: 0.8rem; color: color-mix(in srgb, var(--card-accent) var(--tint,100%), #14213A);
   transition: all 0.15s;
 }
 .tool-card:hover .tool-cta-arrow {
@@ -262,7 +275,7 @@ body {
 
 /* ── Info strip ── */
 .info-strip {
-  background: rgba(15,31,56,0.5);
+  background: rgb(var(--card,15 31 56) / 0.5);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px 22px;
@@ -359,7 +372,7 @@ body {
     <!-- Capacity Planner -->
     <a class="tool-card card-capacity" href="capacity-planner.html">
       <div class="tool-card-top">
-        <div class="tool-icon" style="background:rgba(0,201,167,0.12);color:#00C9A7;">📅</div>
+        <div class="tool-icon" style="background:rgba(0,201,167,0.12);color:var(--teal);">📅</div>
         <span class="tool-status status-live">Live</span>
       </div>
       <div class="tool-name">Sprint Capacity Planner</div>
@@ -379,7 +392,7 @@ body {
     <!-- Jira Sprint Reporter -->
     <a class="tool-card card-jira" href="jira-sprint-reporter.html">
       <div class="tool-card-top">
-        <div class="tool-icon" style="background:rgba(91,155,245,0.12);color:#5B9BF5;">📊</div>
+        <div class="tool-icon" style="background:rgba(91,155,245,0.12);color:var(--blue);">📊</div>
         <span class="tool-status status-live">Live</span>
       </div>
       <div class="tool-name">Jira Sprint Reporter</div>
@@ -399,7 +412,7 @@ body {
     <!-- Story Point Estimator -->
     <a class="tool-card card-estimator" href="story-point-estimator.html">
       <div class="tool-card-top">
-        <div class="tool-icon" style="background:rgba(255,114,30,0.12);color:#FF721E;">🎯</div>
+        <div class="tool-icon" style="background:rgba(255,114,30,0.12);color:var(--orange);">🎯</div>
         <span class="tool-status status-live">Live</span>
       </div>
       <div class="tool-name">Story Point Estimator</div>
@@ -419,10 +432,10 @@ body {
     <!-- Story Point Estimator (Product variant) -->
     <a class="tool-card card-rota-est" href="story-point-estimator-rota.html">
       <div class="tool-card-top">
-        <div class="tool-icon" style="background:rgba(34,209,123,0.12);color:#22D17B;">🌿</div>
+        <div class="tool-icon" style="background:rgba(34,209,123,0.12);color:var(--green);">🌿</div>
         <span class="tool-status status-live">Live</span>
       </div>
-      <div class="tool-name">Story Point Estimator <span style="color:#22D17B;font-size:0.75em;">Product</span></div>
+      <div class="tool-name">Story Point Estimator <span style="color:var(--green);font-size:0.75em;">Product</span></div>
       <div class="tool-desc">A product-focused estimation variant. Swaps Blast Radius &amp; Reversibility for Risk &amp; Uncertainty and Dependencies — better suited to feature and greenfield work.</div>
       <div class="tool-tags">
         <span class="tool-tag">5 factors</span>
@@ -439,7 +452,7 @@ body {
     <!-- PBI Refinement -->
     <a class="tool-card card-pbi" href="pbi-refinement.html">
       <div class="tool-card-top">
-        <div class="tool-icon" style="background:rgba(255,106,26,0.12);color:#FF6A1A;">📝</div>
+        <div class="tool-icon" style="background:rgba(255,106,26,0.12);color:var(--orange);">📝</div>
         <span class="tool-status status-live">Live</span>
       </div>
       <div class="tool-name">PBI Refinement</div>
