@@ -51,7 +51,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .hdr-right { display:flex; gap:8px; align-items:center; }
 .save-lz { font-size:0.7rem; color:var(--text-tertiary); padding:3px 10px; border-radius:20px; border:1px solid var(--border); transition:all 0.3s; }
 .save-lz.saved { color:var(--green); border-color:rgba(34,201,122,0.3); }
-.btn { font-family:'IBM Plex Sans',sans-serif; font-size:0.78rem; font-weight:600; padding:6px 14px; border-radius:6px; border:none; cursor:pointer; transition:all 0.15s; display:inline-flex; align-items:center; gap:5px; }
+.btn { font-family:'IBM Plex Sans',sans-serif; font-size:0.78rem; font-weight:600; padding:6px 14px; border-radius:6px; border:none; cursor:pointer; transition:all 0.15s; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
 .btn-primary { background:var(--orange); color:white; }
 .btn-primary:hover { background:var(--orange-hot,#FF7E3D); }
 .btn-ghost { background:rgb(var(--fg,255 255 255) / 0.06); color:var(--text-secondary); border:1px solid var(--border); }
@@ -60,10 +60,37 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .btn-danger:hover { background:rgba(255,82,82,0.16); }
 .btn-small { padding:4px 10px; font-size:0.72rem; }
 
-.page { max-width:1080px; margin:0 auto; padding:24px 24px 80px; }
-.layout { display:grid; grid-template-columns:1fr 340px; gap:20px; align-items:start; }
-@media (max-width:880px){ .layout{ grid-template-columns:minmax(0,1fr); } }
-@media (max-width:680px){ .header{ height:auto; flex-wrap:wrap; gap:8px; padding:10px 14px; position:static; } .hdr-right{ flex-wrap:wrap; } .page{ padding:16px 12px 40px; } .card-head{ flex-wrap:wrap; } }
+.page { max-width:1280px; margin:0 auto; padding:24px 24px 16px; }
+/* Three layouts: one column up to 880px, two up to 1499px, three from 1500px.
+   --top is the space the sticky header takes and --foot the page footer, so the side
+   never runs past the window and is never pushed up at the end of the page. */
+.layout { --top:72px; --foot:96px; display:grid; grid-template-columns:minmax(0,1fr) clamp(320px,31vw,400px); gap:20px; align-items:start; }
+.side { position:sticky; top:var(--top); display:flex; flex-direction:column; gap:14px; min-width:0; max-height:calc(100vh - var(--top) - var(--foot)); max-height:calc(100dvh - var(--top) - var(--foot)); }
+.side .card { margin-bottom:0; }
+.side-a { display:contents; }
+.ready { flex:none; }
+.guide,.sugg-wide { display:flex; flex-direction:column; min-height:0; }
+.sugg-wide:empty,.sugg-wide:not(:has(.pane)) { display:none; }
+.pane { padding:16px 18px 18px; overflow-y:auto; min-height:0; scrollbar-width:thin; }
+.pane[hidden] { display:none; }
+.pane:focus-visible { outline:2px solid var(--orange); outline-offset:-2px; }
+@media (min-width:1500px){
+  .page, body .tk-foot { max-width:1680px; }
+  .layout { grid-template-columns:minmax(0,1fr) 744px; }
+  .side { display:grid; grid-template-columns:340px minmax(0,1fr); gap:20px; align-items:start; }
+  .side-a { display:flex; flex-direction:column; gap:14px; min-height:0; max-height:inherit; }
+  .guide { max-height:inherit; }
+}
+@media (max-width:880px){
+  .layout { --top:0px; grid-template-columns:minmax(0,1fr); gap:0; }
+  .header{ height:auto; flex-wrap:wrap; gap:8px; padding:10px 24px; position:static; } .hdr-right{ flex-wrap:wrap; }
+  .side,.side-a { display:contents; }
+  .ready { order:-1; position:sticky; top:var(--top); z-index:50; box-shadow:0 6px 18px rgb(8 14 26 / .18); }
+  .side .ready { margin-bottom:16px; }
+  .guide { order:2; scroll-margin-top:calc(var(--top) + 84px); }
+  .pane { overflow:visible; }
+}
+@media (max-width:680px){ .header{ padding:10px 14px; } .page{ padding:16px 12px; } .card-head{ flex-wrap:wrap; } }
 
 .card { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; margin-bottom:20px; }
 .card-head { padding:14px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
@@ -108,17 +135,39 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .pattern-chip { font-size:0.72rem; padding:4px 10px; border-radius:14px; border:1px dashed var(--border-strong); background:transparent; color:var(--text-secondary); cursor:pointer; transition:all 0.15s; }
 .pattern-chip:hover { border-color:var(--orange); color:var(--orange); border-style:solid; }
 
-/* Readiness sidebar */
-.sticky-side { position:sticky; top:72px; }
-.score-ring { display:flex; flex-direction:column; align-items:center; padding:8px 0 4px; }
-.ring-num { font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:700; line-height:1; opacity:0.95; }
-.ring-label { font-size:0.72rem; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.08em; margin-top:4px; font-weight:700; }
-.ring-verdict { font-family:'Outfit',sans-serif; font-size:1.5rem; font-weight:800; margin-top:2px; padding:6px 18px; border-radius:14px; letter-spacing:-0.01em; }
+/* Readiness: always in view */
+.ready-row { display:flex; align-items:center; gap:12px; padding:12px 16px 10px; }
+.ring-verdict { font-family:'Outfit',sans-serif; font-size:1.15rem; font-weight:800; padding:5px 12px; margin-left:-4px; border-radius:10px; letter-spacing:-0.01em; white-space:nowrap; }
+.ready-score { margin-left:auto; text-align:right; }
+.ring-num { font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:700; line-height:1.1; }
+.ring-label { font-size:0.72rem; color:var(--text-tertiary); }
+.ready-bar { height:4px; background:rgb(var(--fg,255 255 255) / .08); }
+.ready-bar i { display:block; height:100%; width:0; background:currentColor; transition:width .25s; }
+.ready-jump { display:none; font:600 0.76rem 'IBM Plex Sans',sans-serif; color:var(--text-primary); background:rgb(var(--fg,255 255 255) / .06); border:1px solid var(--border-strong); border-radius:8px; padding:8px 10px; cursor:pointer; white-space:nowrap; }
+@media (max-width:880px){ .ready-jump{ display:block; } }
+@media (max-width:480px){ .ready-row{ gap:8px; padding:10px 12px 8px; } .ring-verdict{ font-size:1rem; padding:4px 9px; } .ring-label{ display:none; } }
+@media (max-width:360px){ .ring-verdict{ font-size:.88rem; padding:4px 7px; } .ring-num{ font-size:.92rem; } .ready-jump{ font-size:.7rem; padding:7px; } }
+
+/* Guidance tabs */
+.tabs { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); border-bottom:1px solid var(--border); flex:none; }
+.tab { background:none; border:none; border-bottom:2px solid transparent; padding:10px 4px 8px; cursor:pointer; font:600 0.75rem/1.25 'IBM Plex Sans',sans-serif; color:var(--text-tertiary); }
+.tab b { display:block; font:700 1.02rem/1.2 'Outfit',sans-serif; color:var(--text-secondary); }
+.tab:hover { color:var(--text-primary); background:rgb(var(--fg,255 255 255) / .03); }
+.tab[aria-selected=true] { color:var(--orange); border-bottom-color:var(--orange); }
+.tab[aria-selected=true] b { color:var(--orange); }
+.tab.alert b { color:var(--amber); }
+.tab:focus-visible,.ready-jump:focus-visible { outline:2px solid var(--orange); outline-offset:-2px; }
+.pane-title { font:700 0.95rem/1.3 'Outfit',sans-serif; margin-bottom:10px; }
 .dor-note { font-size:0.72rem; color:var(--text-tertiary); line-height:1.55; padding:10px 12px; background:rgba(255,190,69,0.06); border:1px solid rgba(255,190,69,0.18); border-radius:8px; margin-bottom:12px; }
 .split-intro { font-size:0.74rem; color:var(--text-tertiary); line-height:1.55; margin-bottom:10px; }
 .split-intro em { color:var(--text-secondary); font-style:normal; font-weight:600; }
-.split-list { display:flex; flex-direction:column; gap:7px; }
-.split-item { padding:9px 11px; background:rgb(var(--fg,255 255 255) / 0.025); border:1px solid var(--border); border-radius:8px; }
+.split-list { align-items:start; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:7px; }
+.split-item summary { cursor:pointer; list-style:none; display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; }
+.split-item summary::-webkit-details-marker { display:none; }
+.split-item summary::after { content:'Example'; grid-row:1; grid-column:2; font-size:0.7rem; font-weight:600; color:var(--blue); }
+.split-item[open] summary::after { content:'Hide'; }
+.split-item .split-desc { grid-column:1/-1; }
+.split-item { padding:7px 11px; background:rgb(var(--fg,255 255 255) / 0.025); border:1px solid var(--border); border-radius:8px; }
 .split-name { font-size:0.78rem; font-weight:700; color:var(--text-primary); margin-bottom:2px; }
 .split-desc { font-size:0.72rem; color:var(--text-tertiary); line-height:1.5; }
 .split-eg { font-size:0.71rem; color:var(--text-secondary); line-height:1.5; margin-top:4px; font-style:italic; }
@@ -129,8 +178,8 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .v-notready { color:var(--red); background:rgba(255,82,82,0.1); }
 .sc-green{color:var(--green)} .sc-amber{color:var(--amber)} .sc-red{color:var(--red)}
 
-.check-list { display:flex; flex-direction:column; gap:2px; }
-.check-row { display:flex; align-items:flex-start; gap:9px; padding:8px 6px; border-radius:6px; cursor:pointer; transition:background 0.15s; }
+.check-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:2px; }
+.check-row { display:flex; align-items:flex-start; gap:9px; padding:5px 6px; border-radius:6px; cursor:pointer; transition:background 0.15s; }
 .check-row:hover { background:rgb(var(--fg,255 255 255) / 0.02); }
 .check-box { width:18px; height:18px; border-radius:5px; border:1.5px solid var(--border-strong); flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; transition:all 0.15s; }
 .check-row.done .check-box { background:var(--green-fill,var(--green)); border-color:var(--green); color:white; }
@@ -140,7 +189,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .check-hint { font-size:0.72rem; color:var(--text-tertiary); margin-top:1px; }
 .check-auto-tag { font-size:0.6rem; color:var(--blue); font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-left:4px; }
 
-.flags { display:flex; flex-direction:column; gap:7px; }
+.flags { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:7px; }
 .flag { display:flex; align-items:flex-start; gap:8px; padding:9px 11px; border-radius:7px; font-size:0.78rem; line-height:1.4; }
 .flag-warn { background:rgba(245,166,35,0.08); border:1px solid rgba(245,166,35,0.2); color:var(--flag-amber,#f5c97a); }
 .flag-info { background:rgba(91,155,245,0.08); border:1px solid rgba(91,155,245,0.2); color:var(--flag-blue,#a9c9f7); }
@@ -148,14 +197,14 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .flag-icon { flex-shrink:0; }
 .section-sub { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-tertiary); margin:4px 0 10px; }
 
-.invest-grid { display:flex; flex-direction:column; gap:2px; }
+.invest-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:2px; }
 .empty-hint { font-size:0.78rem; color:var(--text-tertiary); font-style:italic; padding:6px 0; }
 .mini-toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:310; background:var(--navy-600); border:1px solid var(--border-strong); border-radius:10px; padding:11px 16px; box-shadow:0 12px 40px rgba(0,0,0,0.5); font-size:0.82rem; display:none; }
-.disclaimer { font-size:0.72rem; color:var(--text-tertiary); line-height:1.5; padding:12px 14px; background:rgba(91,155,245,0.05); border:1px solid rgba(91,155,245,0.15); border-radius:8px; margin-top:4px; }
+.disclaimer { font-size:0.72rem; color:var(--text-tertiary); line-height:1.5; padding:12px 14px; background:rgba(91,155,245,0.05); border:1px solid rgba(91,155,245,0.15); border-radius:8px; margin-top:12px; }
 
 @media print {
   body{background:white;color:black;}
-  .header,.hdr-right,.sticky-side,.btn,.pattern-chips,.toggle-mode,.ac-actions{display:none!important;}
+  .header,.hdr-right,.side,.ready,.guide,.sugg-wide,.btn,.pattern-chips,.toggle-mode,.ac-actions{display:none!important;}
   .layout{grid-template-columns:1fr;}
   .card{border:1px solid #ccc;}
 }
@@ -227,44 +276,51 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
       </div>
     </div>
 
-    <!-- RIGHT: readiness -->
-    <div class="sticky-side">
-      <div class="card">
-        <div class="card-head"><h2>📊 Readiness</h2></div>
-        <div class="card-body">
-          <div class="score-ring">
+    <!-- RIGHT: readiness, then the guidance as tabs -->
+    <div class="side">
+      <div class="side-a">
+        <div class="card ready">
+          <div class="ready-row">
             <div class="ring-verdict" id="verdict">Start writing</div>
-            <div class="ring-num" id="scoreNum">—</div>
-            <div class="ring-label">Structure check</div>
+            <div class="ready-score"><div class="ring-num" id="scoreNum">—</div><div class="ring-label">Structure check</div></div>
+            <button class="ready-jump" id="readyJump" type="button">Guidance</button>
           </div>
-          <div class="disclaimer">A coaching aid, not a gate. It checks structure and common pitfalls — it can't judge whether the story delivers real value, so treat the score as a rough signal, not a verdict. Use it to start conversations, not end them.</div>
+          <div class="ready-bar" id="scoreBar"><i></i></div>
         </div>
+        <!-- wide screens: Suggestions moves in here, out of the tabs -->
+        <div class="card sugg-wide" id="suggWide"></div>
       </div>
 
-      <div class="card">
-        <div class="card-head"><h2>🔍 Suggestions</h2></div>
-        <div class="card-body"><div class="flags" id="flags"></div></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h2>💎 INVEST</h2></div>
-        <div class="card-body"><div class="invest-grid" id="investGrid"></div></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h2>✂️ Splitting Patterns</h2></div>
-        <div class="card-body">
-          <div id="splitSignal"></div>
-          <div class="split-intro">If it won't fit in a Sprint, split it so <em>each piece still delivers value on its own</em> — never into "design ticket / build ticket / test ticket".</div>
-          <div class="split-list" id="splitList"></div>
+      <div class="card guide" id="guide">
+        <div class="tabs" role="tablist" aria-label="Guidance" id="tabs">
+          <button class="tab" role="tab" id="tab-sugg" data-tab="sugg" aria-controls="pane-sugg"><b>—</b>Suggestions</button>
+          <button class="tab" role="tab" id="tab-invest" data-tab="invest" aria-controls="pane-invest"><b>—</b>INVEST</button>
+          <button class="tab" role="tab" id="tab-dor" data-tab="dor" aria-controls="pane-dor"><b>—</b>Ready</button>
+          <button class="tab" role="tab" id="tab-split" data-tab="split" aria-controls="pane-split"><b>—</b>Splitting</button>
         </div>
-      </div>
 
-      <div class="card">
-        <div class="card-head"><h2>📋 Definition of Ready</h2></div>
-        <div class="card-body">
-          <div class="dor-note">Worth knowing: a formal DoR isn't in the Scrum Guide, and Scrum.org calls it "training wheels for a junior team — or an anti-pattern" when it becomes a gate the PO must pass. Treat this as a shared prompt for conversation, never a barrier to starting work.</div>
+        <div class="pane" role="tabpanel" id="pane-sugg" aria-labelledby="tab-sugg" tabindex="0">
+          <h2 class="pane-title">Suggestions</h2>
+          <div class="flags" id="flags"></div>
+          <div class="disclaimer">The score checks structure and common pitfalls. It can't tell whether the story delivers real value, so use it to start a conversation, not to end one.</div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="pane-invest" aria-labelledby="tab-invest" tabindex="0" hidden>
+          <h2 class="pane-title">INVEST</h2>
+          <div class="invest-grid" id="investGrid"></div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="pane-dor" aria-labelledby="tab-dor" tabindex="0" hidden>
+          <h2 class="pane-title">Definition of Ready</h2>
           <div class="check-list" id="dorList"></div>
+          <div class="dor-note" style="margin:12px 0 0">Worth knowing: a formal DoR isn't in the Scrum Guide, and Scrum.org calls it "training wheels for a junior team — or an anti-pattern" when it becomes a gate the PO must pass. Treat this as a shared prompt for conversation, never a barrier to starting work.</div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="pane-split" aria-labelledby="tab-split" tabindex="0" hidden>
+          <h2 class="pane-title">Splitting patterns</h2>
+          <div id="splitSignal"></div>
+          <div class="split-intro">If it won't fit in a Sprint, split it so <em>each piece still delivers value on its own</em>, never into "design ticket / build ticket / test ticket".</div>
+          <div class="split-list" id="splitList"></div>
         </div>
       </div>
     </div>
@@ -351,6 +407,44 @@ function showLz(s){ const el=document.getElementById('saveLz');
   if(s==='saving'){el.textContent='Saving…';el.className='save-lz';}
   else if(s==='saved'){el.textContent='✓ Saved';el.className='save-lz saved';setTimeout(()=>{el.textContent='Auto-saved';el.className='save-lz';},1600);}
   else{el.textContent='Error';el.className='save-lz';}
+}
+
+// ════════════════════════════════════════
+// GUIDANCE TABS
+// ════════════════════════════════════════
+const wideScreen=window.matchMedia('(min-width:1500px)');
+let activeTab='sugg';
+function setTab(t){
+  activeTab=t; try{ localStorage.setItem('pbiTab',t); }catch{}
+  layoutTabs();
+}
+// On wide screens Suggestions has its own card, so it leaves the tabs.
+function layoutTabs(){
+  const wide=wideScreen.matches, sugg=document.getElementById('pane-sugg'), guide=document.getElementById('guide');
+  if(wide) document.getElementById('suggWide').appendChild(sugg); else document.getElementById('tabs').after(sugg);
+  document.getElementById('tab-sugg').hidden=wide;
+  const shown=wide&&activeTab==='sugg'?'invest':activeTab;
+  document.querySelectorAll('#tabs .tab').forEach(b=>{
+    const on=b.dataset.tab===shown;
+    b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1;
+    document.getElementById('pane-'+b.dataset.tab).hidden=!on&&!(wide&&b.dataset.tab==='sugg');
+  });
+}
+function setTabCount(t,text,alert){
+  const b=document.getElementById('tab-'+t); b.firstElementChild.textContent=text; b.classList.toggle('alert',!!alert);
+}
+function initTabs(){
+  try{ const t=localStorage.getItem('pbiTab'); if(document.getElementById('pane-'+t)) activeTab=t; }catch{}
+  const bar=document.getElementById('tabs');
+  bar.addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(b) setTab(b.dataset.tab); });
+  bar.addEventListener('keydown',e=>{
+    const step={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!step) return;
+    const all=[...bar.querySelectorAll('.tab:not([hidden])')], next=all[(all.indexOf(document.activeElement)+step+all.length)%all.length];
+    e.preventDefault(); setTab(next.dataset.tab); next.focus();
+  });
+  document.getElementById('readyJump').addEventListener('click',()=>{ setTab('sugg'); document.getElementById('guide').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
+  wideScreen.addEventListener('change',layoutTabs);
+  layoutTabs();
 }
 
 // ════════════════════════════════════════
@@ -483,8 +577,10 @@ function evaluate(){
 
   // verdict
   const v=document.getElementById('verdict'), n=document.getElementById('scoreNum');
-  n.textContent = text? ('~'+(Math.round(score/5)*5)+'/100 structure') : '—';
-  n.className='ring-num '+(score>=80?'sc-green':score>=50?'sc-amber':'sc-red');
+  const shownScore=Math.round(score/5)*5;
+  n.textContent = text? ('~'+shownScore+'/100') : '—';
+  n.className='ring-num '+(!text?'':score>=80?'sc-green':score>=50?'sc-amber':'sc-red');
+  const bar=document.getElementById('scoreBar'); bar.className='ready-bar '+n.className.replace('ring-num ',''); bar.firstElementChild.style.width=(text?shownScore:0)+'%';
   if(!text){ v.textContent='Start writing'; v.className='ring-verdict'; }
   else if(score>=80){ v.textContent='Looks ready'; v.className='ring-verdict v-ready'; }
   else if(score>=50){ v.textContent='Almost there'; v.className='ring-verdict v-close'; }
@@ -498,12 +594,16 @@ function evaluate(){
     if(!ac) flags.push(['warn','⚠️','No acceptance criteria yet. These turn a vague ask into testable, pass/fail conditions.']);
     else if(acCount()<2) flags.push(['info','💡','Only one acceptance scenario — consider edge cases (validation, empty state, errors).']);
     if(vague.length) flags.push(['warn','🔍','Vague wording: '+vague.slice(0,6).map(w=>'"'+w+'"').join(', ')+'. Replace with specific, measurable terms.']);
-    if(wordCount>60) flags.push(['info','✂️','This story is quite long ('+wordCount+' words) — it may be too big for one Sprint. See Splitting Patterns for ways to break it up so each piece still delivers value.']);
+    if(wordCount>60) flags.push(['info','✂️','This story is quite long ('+wordCount+' words) — it may be too big for one Sprint. See the Splitting tab for ways to break it up so each piece still delivers value.']);
     if(acCount()>=6) flags.push(['info','✂️',acCount()+' acceptance scenarios is a lot — each one can often become its own story.']);
     if(fmt&&ben&&ac&&!vague.length) flags.push(['good','✅','Solid structure: clear role, action, benefit and testable criteria.']);
   }
   const fb=document.getElementById('flags');
   fb.innerHTML = flags.map(([t,ic,msg])=>`<div class="flag flag-${t}"><span class="flag-icon">${ic}</span><span>${esc(msg)}</span></div>`).join('');
+
+  const todo=flags.filter(f=>f[0]!=='good').length;
+  setTabCount('sugg',!text?'—':todo||'✓',text&&todo);
+  document.getElementById('readyJump').textContent=!text?'Guidance':todo?todo+(todo===1?' suggestion':' suggestions'):'Guidance';
 
   // INVEST (heuristic hints, not auto-ticked except Testable/Valuable signals)
   renderInvest({fmt,ben,ac,vague,wordCount,text});
@@ -516,19 +616,21 @@ function evaluate(){
 function renderSplit(ctx){
   const sig=document.getElementById('splitSignal');
   if(!ctx.text){
-    sig.innerHTML='';
+    sig.innerHTML=''; setTabCount('split','—');
   } else {
     const big = ctx.wordCount>60 || ctx.acCount>=6;
+    setTabCount('split',big?'!':'✓',big);
     sig.innerHTML = big
       ? `<div class="split-flag">⚠️ Size signals: ${ctx.wordCount>60?ctx.wordCount+' words':''}${(ctx.wordCount>60&&ctx.acCount>=6)?' and ':''}${ctx.acCount>=6?ctx.acCount+' acceptance scenarios':''}. This may not fit in one Sprint — try a pattern below.</div>`
       : `<div class="split-flag ok">✅ No size warning signs. Still worth a glance if the team can't confidently size it.</div>`;
   }
-  document.getElementById('splitList').innerHTML = SPLIT_PATTERNS.map(p=>
-    `<div class="split-item">
-      <div class="split-name">${p.name}</div>
-      <div class="split-desc">${p.desc}</div>
-      <div class="split-eg">e.g. ${p.eg}</div>
-    </div>`).join('');
+  // Drawn once, so an opened example stays open while you type
+  const list=document.getElementById('splitList');
+  if(!list.firstElementChild) list.innerHTML = SPLIT_PATTERNS.map(p=>
+    `<details class="split-item">
+      <summary><span class="split-name">${p.name}</span><span class="split-desc">${p.desc}</span></summary>
+      <div class="split-eg">${p.eg}</div>
+    </details>`).join('');
 }
 
 function renderInvest(ctx){
@@ -539,6 +641,9 @@ function renderInvest(ctx){
     S: ctx.text? (ctx.wordCount>60?'warn':'good') : null,
     T: ctx.ac? 'good' : (ctx.text?'warn':null),
   };
+  // Independent and Negotiable can't be read from the text, so they don't count towards the total
+  const auto=['V','E','S','T'], good=auto.filter(k=>hints[k]==='good').length;
+  setTabCount('invest',ctx.text?good+'/'+auto.length:'—');
   document.getElementById('investGrid').innerHTML = INVEST_ITEMS.map(it=>{
     const h=hints[it.k];
     const dot = h==='good'?'✓':h==='warn'?'!':'';
@@ -548,13 +653,14 @@ function renderInvest(ctx){
               : '<div class="check-box"></div>';
     return `<div class="check-row ${cls}" style="cursor:default">
       ${box}
-      <div><div class="check-text"><strong>${it.k}</strong> · ${it.name}</div><div class="check-hint">${it.desc}</div></div>
+      <div><div class="check-text"><strong>${it.k}</strong> · ${it.name}${it.k==='I'||it.k==='N'?'<span class="check-auto-tag">ask the team</span>':''}</div><div class="check-hint">${it.desc}</div></div>
     </div>`;
   }).join('');
 }
 
 function toggleDor(id){ state.dorManual[id]=!state.dorManual[id]; save(); evaluate(); }
 function renderDor(autoResults){
+  setTabCount('dor',DOR_ITEMS.filter(d=>d.auto?autoResults[d.auto]:state.dorManual[d.id]).length+'/'+DOR_ITEMS.length);
   document.getElementById('dorList').innerHTML = DOR_ITEMS.map(d=>{
     if(d.auto){
       const done=autoResults[d.auto];
@@ -665,7 +771,7 @@ function exportWord(){
   }catch(e){ toast('Word export failed — copying Markdown'); copyOut(); }
 }
 
-function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
+function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML.replace(/"/g,'&quot;'); }
 
 function resetAll(){
   state={ storyMode:'template', acMode:'gherkin', ref:'',title:'',role:'',want:'',benefit:'',freeText:'',acGherkin:[],acChecklist:[],notes:'',dorManual:{} };
@@ -689,7 +795,7 @@ function hydrate(){
   renderPatterns(); renderAc();
 }
 function init(){
-  try { load(); hydrate(); evaluate(); }
+  try { load(); initTabs(); hydrate(); evaluate(); }
   catch(e){ console.error('Init failed:',e); document.getElementById('flags').innerHTML='<div class="flag flag-warn"><span class="flag-icon">⚠️</span><span>Something went wrong loading the page. Try a hard refresh (Ctrl/Cmd+Shift+R). If it persists, click Clear to reset.</span></div>'; }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
