@@ -1,10 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Free sprint capacity planner, Jira sprint reporter and estimation tools. No sign-up. Your data stays in your browser.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://free-scrum-help.github.io/Scrum-Tools/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scrum Toolkit">
+<meta property="og:title" content="Scrum Toolkit: free tools for agile teams">
+<meta property="og:description" content="Free sprint capacity planner, Jira sprint reporter and estimation tools. No sign-up. Your data stays in your browser.">
+<meta property="og:url" content="https://free-scrum-help.github.io/Scrum-Tools/">
+<meta property="og:image" content="https://free-scrum-help.github.io/Scrum-Tools/assets/share-home.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>Scrum Toolkit · Free Tools for Agile Teams</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="assets/fonts.css" rel="stylesheet">
 <style>
 :root {
   --navy-900: #060D1A;
@@ -351,15 +363,35 @@ body {
         <span class="tool-status status-live">Live</span>
       </div>
       <div class="tool-name">Sprint Capacity Planner</div>
-      <div class="tool-desc">Plan sprint capacity across multiple teams. Tracks personal leave, UK bank holidays, and auto-calculates available days per member.</div>
+      <div class="tool-desc">Work out what your team can really take on. Allows for leave, part-time hours and UK bank holidays, then share the plan with one link.</div>
       <div class="tool-tags">
         <span class="tool-tag">Multi-team</span>
         <span class="tool-tag">Bank holidays</span>
         <span class="tool-tag">Per-member</span>
-        <span class="tool-tag">LocalStorage</span>
+        <span class="tool-tag">Share by link</span>
       </div>
       <div class="tool-cta">
         <span class="tool-cta-label">Open planner</span>
+        <div class="tool-cta-arrow">→</div>
+      </div>
+    </a>
+
+    <!-- Jira Sprint Reporter -->
+    <a class="tool-card card-jira" href="jira-sprint-reporter.html">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(91,155,245,0.12);color:#5B9BF5;">📊</div>
+        <span class="tool-status status-live">Live</span>
+      </div>
+      <div class="tool-name">Jira Sprint Reporter</div>
+      <div class="tool-desc">Turn a Jira CSV export into a sprint report. Shows what was finished, carried over or dropped, and saves it as a PowerPoint. No Jira app to install.</div>
+      <div class="tool-tags">
+        <span class="tool-tag">CSV upload</span>
+        <span class="tool-tag">Carryover</span>
+        <span class="tool-tag">Multi-team</span>
+        <span class="tool-tag">PowerPoint</span>
+      </div>
+      <div class="tool-cta">
+        <span class="tool-cta-label">Open reporter</span>
         <div class="tool-cta-arrow">→</div>
       </div>
     </a>
@@ -371,9 +403,9 @@ body {
         <span class="tool-status status-live">Live</span>
       </div>
       <div class="tool-name">Story Point Estimator</div>
-      <div class="tool-desc">Score stories across complexity, effort, blast radius, and reversibility. Fibonacci suggestions with manual override and session history.</div>
+      <div class="tool-desc">Score stories on complexity, effort, blast radius, reversibility and QA effort. Fibonacci suggestions with manual override and session history.</div>
       <div class="tool-tags">
-        <span class="tool-tag">4 factors</span>
+        <span class="tool-tag">5 factors</span>
         <span class="tool-tag">Fibonacci</span>
         <span class="tool-tag">Session log</span>
         <span class="tool-tag">Export</span>
@@ -424,26 +456,6 @@ body {
       </div>
     </a>
 
-    <!-- Jira Sprint Reporter -->
-    <a class="tool-card card-jira" href="jira-sprint-reporter.html">
-      <div class="tool-card-top">
-        <div class="tool-icon" style="background:rgba(91,155,245,0.12);color:#5B9BF5;">📊</div>
-        <span class="tool-status status-live">Live</span>
-      </div>
-      <div class="tool-name">Jira Sprint Reporter</div>
-      <div class="tool-desc">Upload a Jira CSV export and get sprint metrics instantly. Tracks true carryover across sprints, flags stalled work, and exports a ready-made PowerPoint summary.</div>
-      <div class="tool-tags">
-        <span class="tool-tag">CSV upload</span>
-        <span class="tool-tag">Carryover</span>
-        <span class="tool-tag">Multi-team</span>
-        <span class="tool-tag">PowerPoint</span>
-      </div>
-      <div class="tool-cta">
-        <span class="tool-cta-label">Open reporter</span>
-        <div class="tool-cta-arrow">→</div>
-      </div>
-    </a>
-
   </div>
 
   <!-- Info strip -->
@@ -451,7 +463,7 @@ body {
     <div class="info-icon">💡</div>
     <div class="info-text">
       <strong>Your data never leaves your device</strong>
-      <p>Everything runs in your browser. Most tools save your work in localStorage so it's there when you come back; the Jira Sprint Reporter processes your CSV in memory only and stores nothing. Export your work (JSON, or Copy / PDF / Word / PowerPoint) as a backup or to share with the team.</p>
+      <p>Every tool runs inside your browser. Most remember your work on this device so it's there when you come back. The Jira Sprint Reporter keeps nothing once you close the tab. Export a copy if you want a backup, because clearing your browser data clears your work too.</p>
     </div>
   </div>
 </div>
@@ -464,5 +476,6 @@ body {
   </div>
 </div>
 
+<script src="assets/site.js"></script>
 </body>
 </html>

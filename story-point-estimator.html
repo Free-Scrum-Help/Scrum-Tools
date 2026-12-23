@@ -1,10 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Score a story on five factors and get a suggested story point value. Free, no sign-up.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://free-scrum-help.github.io/Scrum-Tools/story-point-estimator.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scrum Toolkit">
+<meta property="og:title" content="Story point estimator">
+<meta property="og:description" content="Score a story on five factors and get a suggested story point value. Free, no sign-up.">
+<meta property="og:url" content="https://free-scrum-help.github.io/Scrum-Tools/story-point-estimator.html">
+<meta property="og:image" content="https://free-scrum-help.github.io/Scrum-Tools/assets/share-home.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>Story Point Estimator · Scrum Toolkit</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="assets/fonts.css" rel="stylesheet">
 <style>
 :root {
   --navy-900: #080E1A;
@@ -145,7 +157,13 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .h-foot-total { font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:800; color:var(--orange); }
 .h-empty { padding:28px; font-size:0.84rem; color:var(--text-tertiary); text-align:center; }
 
+a.logo { text-decoration:none; color:inherit; }
 @media (max-width:680px) {
+  .header { height:auto; flex-wrap:wrap; gap:8px; padding:10px 14px; }
+  .hdr-right { flex-wrap:wrap; }
+  .matrix-card,.history-card { overflow-x:auto; }
+  .matrix-table th,.matrix-table td { padding-left:6px; padding-right:6px; }
+  .breakdown { flex-wrap:wrap; }
   .page { padding:16px 12px 60px; }
   .matrix-table thead th:not(:first-child) { width:80px; }
   .opt-btn { width:70px; padding:9px 3px; }
@@ -158,10 +176,10 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 <body>
 
 <div class="header">
-  <div class="logo">
+  <a class="logo" href="index.html" title="All free tools">
     <div class="logo-pip"></div>
     Scrum<em>Toolkit</em> / Story Point Estimator
-  </div>
+  </a>
   <div class="hdr-right">
     <span class="save-lz" id="saveLz">Ready</span>
     <button class="btn btn-ghost" onclick="exportData()">Export</button>
@@ -177,7 +195,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
   <div class="story-bar">
     <div class="field field-ref">
       <label>Jira Ref</label>
-      <input type="text" id="storyRef" placeholder="e.g. ROT-142" oninput="triggerSave()" />
+      <input type="text" id="storyRef" placeholder="e.g. ABC-142" oninput="triggerSave()" />
     </div>
     <div class="field field-title">
       <label>Story Title</label>
@@ -463,5 +481,6 @@ function resetAll() {
 
 init();
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>

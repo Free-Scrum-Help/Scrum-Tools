@@ -1,10 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprint Capacity Planner</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="See what your team can really take on. Allows for leave, part-time hours and UK bank holidays. No sign-up, and you can share a plan with one link.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://free-scrum-help.github.io/Scrum-Tools/capacity-planner.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scrum Toolkit">
+<meta property="og:title" content="Free sprint capacity planner">
+<meta property="og:description" content="See what your team can really take on. Allows for leave, part-time hours and UK bank holidays. No sign-up, and you can share a plan with one link.">
+<meta property="og:url" content="https://free-scrum-help.github.io/Scrum-Tools/capacity-planner.html">
+<meta property="og:image" content="https://free-scrum-help.github.io/Scrum-Tools/assets/share-planner.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Sprint Capacity Planner: leave, part-time and UK bank holidays</title>
+<link href="assets/fonts.css" rel="stylesheet">
 <style>
   :root {
     --navy-900: #060D1A;
@@ -236,7 +248,6 @@
   .bh-chip.excluded .bh-chip-toggle { background:transparent; }
   .bh-summary {
     margin-top:8px; font-size:0.75rem; color:var(--text-muted);
-    display:flex; align-items:center; gap:6px;
   }
   .bh-summary strong { color:var(--amber); font-weight:700; }
 
@@ -413,7 +424,46 @@
     .table-header,.member-row { grid-template-columns:1fr 75px 75px 60px 44px; }
     .table-header .th:nth-child(4),.member-row > *:nth-child(4) { display:none; }
   }
+  a.logo-area { text-decoration:none; color:inherit; }
+  .view-banner {
+    position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 18px;
+    padding:12px 20px; background:var(--amber-dim); border-bottom:1px solid rgba(255,190,69,0.35); font-size:0.88rem;
+  }
+  .view-banner-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .ov-scroll { overflow-x:auto; }
+  .header-actions .btn, .save-badge { white-space:nowrap; }
+  @media (max-width:1240px) {
+    .header-inner { height:auto; flex-wrap:wrap; padding:10px 0; gap:10px; }
+    .header-actions { flex-wrap:wrap; }
+  }
+  @media (max-width:640px) {
+    .header { position:static; }
+    .sprint-input { width:100%; }
+    .header-inner > div:nth-child(2) { flex:1; min-width:140px; }
+    .glass-card { padding:18px 16px; }
+    .main { padding-bottom:40px; }
+    .capacity-metrics { flex-wrap:wrap; row-gap:14px; }
+    .cap-metric { flex:1 0 30%; }
+    .field-input.wide { width:100%; }
+    .field-group:has(.wide) { width:100%; }
+    .table-header { display:none; }
+    .member-row { grid-template-columns:repeat(4,1fr); gap:10px 8px; padding:14px 16px; align-items:end; }
+    .member-row > *:nth-child(1) { grid-column:1 / 4; }
+    .member-row > *:nth-child(6) { grid-row:1; grid-column:4; justify-self:end; }
+    .member-row > *:nth-child(4) { display:block; }
+    .member-row > [data-label]::before { content:attr(data-label); display:block; width:100%; font-size:0.68rem; color:var(--text-muted); font-weight:500; margin-bottom:3px; }
+    .cell-input-wrap { flex-wrap:wrap; }
+    .cell-input,.fte-input { width:58px; font-size:16px; }
+    .add-member-row,.members-card-header { padding-left:16px; padding-right:16px; }
+    .add-input { flex:1; width:auto; font-size:16px; }
+    .empty-state { margin:24px auto; padding:32px 20px; }
+    .add-team-form { flex-wrap:wrap; justify-content:center; }
+    .backup-toast { width:calc(100vw - 24px); flex-wrap:wrap; }
+    .sprint-period-dates { flex-wrap:wrap; }
+    .sprint-duration-tag { margin-left:0; }
+  }
   @media print {
+    .view-banner{display:none!important;}
     body{background:white;color:black;}
     .header{position:static;}
     .btn,.add-member-row{display:none!important;}
@@ -547,18 +597,20 @@
 <!-- ══ HEADER ══ -->
 <div class="header">
   <div class="header-inner">
-    <div class="logo-area">
+    <a class="logo-area" href="index.html" title="All free tools">
       <div class="logo-mark">CP</div>
       <div class="logo-text">
         <div class="brand">Capacity<span>Planner</span></div>
         <div class="sub">Sprint Capacity Planner</div>
       </div>
-    </div>
+    </a>
     <div>
-      <input type="text" class="sprint-input" id="sprintNameInput" placeholder="Sprint name…" />
+      <input type="text" class="sprint-input" id="sprintNameInput" placeholder="Sprint name…" aria-label="Sprint name" />
     </div>
     <div class="header-actions">
       <span class="save-badge" id="saveStatus">Ready</span>
+      <button class="btn btn-primary btn-small" onclick="copyPlanLink()" title="Copy a link that opens this plan in anyone's browser">🔗 Share plan</button>
+      <button class="btn btn-glass btn-small" onclick="nextSprint()" title="Keep the teams, move the dates on and clear leave">⏭ Next sprint</button>
       <button class="btn btn-glass btn-small" onclick="copySummary()">📋 Copy summary</button>
       <button class="btn btn-glass btn-small" onclick="printSummary()">🖨 Print</button>
       <button class="btn btn-glass btn-small" onclick="saveManual()">💾 Save</button>
@@ -567,6 +619,15 @@
       <input type="file" id="importFile" accept=".json" style="display:none" />
     </div>
   </div>
+</div>
+
+<!-- Shown when looking at a shared plan or the example. Nothing is saved until the visitor chooses to. -->
+<div id="viewBanner" class="view-banner" style="display:none">
+  <span id="viewBannerText"></span>
+  <span class="view-banner-actions">
+    <button class="btn btn-primary btn-small" id="viewKeep" onclick="keepViewedPlan()"></button>
+    <button class="btn btn-glass btn-small" id="viewLeave" onclick="leaveViewedPlan()"></button>
+  </span>
 </div>
 
 <!-- Backup reminder toast (CAP-5) -->
@@ -715,6 +776,7 @@ let editingTeamId = null;
 let lastReminderAt = 0;     // CAP-5 timestamps
 let lastExportAt = 0;
 let reminderTimer = null;
+let viewing = null;         // null | 'shared' | 'example': looking at a plan that isn't saved here
 
 function rgbaFromHex(hex, a) {
   const h=hex.replace('#',''); const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
@@ -732,20 +794,32 @@ function buildTeam(name) {
   };
 }
 
+// Plans can arrive from a file or a link someone sent, so nothing in them is trusted:
+// ids are made fresh, numbers are clamped and only known fields are kept.
+const num=(v,min,max,fallback)=>{ const n=parseFloat(v); return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback; };
+const text=(v,max)=>(v==null?'':String(v)).slice(0,max);
+function cleanMember(m){
+  return { id:uid('m'), name:text(m&&m.name,80)||'Unnamed', holidays:num(m&&m.holidays,0,60,0),
+    sprintDaysOverride:(m&&m.sprintDaysOverride!=null)?num(m.sprintDaysOverride,1,60,null):null, fte:num(m&&m.fte,0.05,1,1) };
+}
+function cleanPlan(p){
+  const ids={};
+  const teams=(Array.isArray(p.teams)?p.teams:[]).slice(0,60).map((t,i)=>{
+    const id=uid('t'); if(t&&t.id) ids[t.id]=id;
+    return { id, name:text(t.name,80)||'Team', color:/^#[0-9a-f]{6}$/i.test(t.color)?t.color:TEAM_PALETTE[i%TEAM_PALETTE.length],
+      sprintDays:Math.round(num(t.sprintDays,1,60,10)), velocity:num(t.velocity,0,100000,''), goal:text(t.goal,300), notes:text(t.notes,4000),
+      startDate:/^\d{4}-\d{2}-\d{2}$/.test(t.startDate)?t.startDate:'', useBankHols:t.useBankHols!==false,
+      region:Object.keys(REGION_LABELS).includes(t.region)?t.region:DEFAULT_REGION,
+      excludedBankHols:(Array.isArray(t.excludedBankHols)?t.excludedBankHols:[]).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)),
+      dev:(Array.isArray(t.dev)?t.dev:[]).slice(0,200).map(cleanMember), qa:(Array.isArray(t.qa)?t.qa:[]).slice(0,200).map(cleanMember) };
+  });
+  const active=p.activeTeamId===OVERVIEW_ID?OVERVIEW_ID:(ids[p.activeTeamId]||(teams[0]?teams[0].id:null));
+  return { sprintName:text(p.sprintName,120), teams, activeTeamId:active };
+}
+
 function migrateLegacy(loaded) {
   if (!loaded) return;
-  const fixMember = m => ({ id:m.id||uid('m'), name:m.name, holidays:m.holidays||0,
-    sprintDaysOverride: m.sprintDaysOverride ?? null, fte: (typeof m.fte==='number'&&m.fte>0)?m.fte:1 });
-  if (Array.isArray(loaded.teams)) {
-    state = loaded;
-    state.teams.forEach(t => {
-      if (t.region === undefined) t.region = DEFAULT_REGION;
-      if (t.excludedBankHols === undefined) t.excludedBankHols = [];
-      t.dev = (t.dev||[]).map(fixMember);
-      t.qa  = (t.qa ||[]).map(fixMember);
-    });
-    return;
-  }
+  if (Array.isArray(loaded.teams)) { state = cleanPlan(loaded); return; }
   // very old object-keyed shape
   const NAMES={rota:'Rota',mobile:'Mobile',payroll:'Payroll',infra:'Infrastructure'};
   const COLORS={rota:'#00C9A7',mobile:'#5B9BF5',payroll:'#FF721E',infra:'#F472B6'};
@@ -755,9 +829,9 @@ function migrateLegacy(loaded) {
     arr.push({ id:uid('t'), name:NAMES[k]||k, color:COLORS[k]||TEAM_PALETTE[arr.length%TEAM_PALETTE.length],
       sprintDays:t.sprintDays||10, velocity:t.velocity||'', goal:t.goal||'', notes:t.notes||'',
       startDate:t.startDate||'', useBankHols:t.useBankHols!==false, region:DEFAULT_REGION, excludedBankHols:t.excludedBankHols||[],
-      dev:(t.dev||[]).map(fixMember), qa:(t.qa||[]).map(fixMember) });
+      dev:t.dev, qa:t.qa });
   });
-  state={ sprintName:loaded.sprintName||'', teams:arr, activeTeamId:arr[0]?.id||null };
+  state=cleanPlan({ sprintName:loaded.sprintName, teams:arr });
 }
 
 function getTeam(id){ return state.teams.find(t=>t.id===id); }
@@ -765,7 +839,7 @@ function getTeam(id){ return state.teams.find(t=>t.id===id); }
 // ════════════════════════════════════════════════
 // SAVE / LOAD
 // ════════════════════════════════════════════════
-function saveState(){ try{ localStorage.setItem('capacityPlannerV3',JSON.stringify(state)); showSaveStatus('saved'); }catch(e){ showSaveStatus('error'); } }
+function saveState(){ if(viewing){ showSaveStatus('viewing'); return; } try{ localStorage.setItem('capacityPlannerV3',JSON.stringify(state)); showSaveStatus('saved'); }catch(e){ showSaveStatus('error'); } }
 function loadState(){
   let loaded=null;
   try{ const s=localStorage.getItem('capacityPlannerV3'); if(s) loaded=JSON.parse(s); }catch(e){}
@@ -774,10 +848,13 @@ function loadState(){
   if(!state.teams) state.teams=[];
   if(state.activeTeamId!==OVERVIEW_ID && !getTeam(state.activeTeamId)) state.activeTeamId = state.teams[0]?.id || null;
 }
-function triggerAutoSave(){ showSaveStatus('saving'); clearTimeout(autoSaveTimer); autoSaveTimer=setTimeout(saveState,800); }
+function triggerAutoSave(){ showSaveStatus('saving'); clearTimeout(autoSaveTimer); autoSaveTimer=setTimeout(()=>{ autoSaveTimer=null; saveState(); },800); }
 function saveManual(){ saveState(); }
+// Don't lose the last second of typing when the page is closed or refreshed.
+window.addEventListener('pagehide',()=>{ if(autoSaveTimer){ clearTimeout(autoSaveTimer); saveState(); } });
 function showSaveStatus(s){
   const el=document.getElementById('saveStatus');
+  if(viewing){ el.textContent='Not saved'; el.className='save-badge'; return; }
   if(s==='saving'){ el.textContent='Saving…'; el.className='save-badge saving'; }
   else if(s==='saved'){ el.textContent='✓ Saved'; el.className='save-badge saved'; setTimeout(()=>{el.textContent='Auto-saved';el.className='save-badge';},2200); }
   else { el.textContent='Error'; el.className='save-badge'; }
@@ -788,6 +865,7 @@ function exportJSON(){
   const url=URL.createObjectURL(blob); const a=document.createElement('a');
   a.href=url; a.download=`capacity-${state.sprintName||'sprint'}-${new Date().toISOString().slice(0,10)}.json`;
   a.click(); URL.revokeObjectURL(url);
+  window.Toolkit?.count('planner-export');
 }
 function importJSON(){
   document.getElementById('importFile').click();
@@ -831,7 +909,7 @@ function getColor(i){ return AVATAR_COLORS[i%AVATAR_COLORS.length]; }
 function pctClass(p){ return p>=80?'hi':p>=50?'mid':'lo'; }
 function chipClass(p){ return p>=80?'chip-hi':p>=50?'chip-mid':'chip-lo'; }
 function barClass(p){ return p>=80?'bar-hi':p>=50?'bar-mid':'bar-lo'; }
-function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'); }
 
 function getActiveBHCount(team){
   if(!team.useBankHols || !team.startDate) return 0;
@@ -900,7 +978,7 @@ function renderTabs(){
     return `<button class="tab-btn ${active?'active':''}" style="${active?`border-bottom-color:${t.color}`:''}" onclick="switchTab('${t.id}')">
       <span class="tab-dot" style="background:${t.color};${active?`box-shadow:0 0 8px ${t.color}`:''}"></span>${esc(t.name)}
       <span class="tab-count" style="background:${rgbaFromHex(t.color,0.12)};color:${t.color}">${count}</span>
-      <button class="tab-close" title="Delete team" onclick="event.stopPropagation();removeTeam('${t.id}')">✕</button>
+      <span class="tab-close" title="Delete team" onclick="event.stopPropagation();removeTeam('${t.id}')">✕</span>
     </button>`;
   }).join('');
   html += `<button class="add-team-btn" onclick="showTabAddForm()" id="tabAddBtn">＋ Add team</button><span id="tabAddFormSlot"></span>`;
@@ -934,6 +1012,7 @@ function renderPanel(){
           <input id="emptyTeamInput" placeholder="e.g. Product, Infrastructure…" onkeydown="if(event.key==='Enter')promptAddTeamFromEmpty()" />
           <button class="btn btn-primary" onclick="promptAddTeamFromEmpty()">＋ Add team</button>
         </div>
+        <p style="margin:22px 0 0">Not sure yet? <button class="btn btn-glass btn-small" onclick="openExample()">See an example plan</button></p>
       </div>`;
     const i=document.getElementById('emptyTeamInput'); if(i) i.focus();
     return;
@@ -982,10 +1061,10 @@ function renderOverview(){
         <div class="ov-card"><div class="ov-label">Blended Availability</div><div class="ov-value ${pc}">${blendedPct}%</div><div class="ov-sub">across all teams</div></div>
         <div class="ov-card"><div class="ov-label">Est. Capacity</div><div class="ov-value ${totEst!==null?pc:''}" style="${totEst===null?'color:var(--text-muted)':''}">${totEst!==null?totEst:'—'}</div><div class="ov-sub">${totEst!==null?'story pts':'set velocity'}</div></div>
       </div>
-      <table class="ov-team-table">
+      <div class="ov-scroll"><table class="ov-team-table">
         <thead><tr><th>Team</th><th>People</th><th>Bank Hols</th><th>Avail / Possible</th><th>Avail %</th><th>Est. pts</th></tr></thead>
         <tbody>${rows}</tbody>
-      </table>
+      </table></div>
       <div class="bh-source-note" style="margin-top:14px">Bank holiday data source: ${esc(BH_SOURCE)}. Availability includes personal leave and part-time (FTE) adjustments.</div>
     </div>`;
 }
@@ -1166,31 +1245,54 @@ function renderRows(role){
   if(!members.length){ container.innerHTML='<div style="padding:14px 22px;color:var(--text-muted);font-size:0.84rem;">No members yet.</div>'; return; }
 
   container.innerHTML=members.map((m,i)=>{
-    const isOverride=(m.sprintDaysOverride!==null && m.sprintDaysOverride!==undefined);
-    const effectiveDays=getEffectiveDays(m,teamSprintDays,bhDays);
-    const leaveDays=m.holidays||0;
-    const fte=(m.fte>0?m.fte:1);
-    const avail=memberAvailableDays(m,teamSprintDays,bhDays);
-    const availDisplay=Math.round(avail*10)/10;
-    const possible=teamSprintDays*fte;
-    const pct=possible>0?Math.round(avail/possible*100):0;
-    const inputClass=isOverride?'cell-input is-override':(bhDays>0?'cell-input is-auto':'cell-input');
-    const inputTitle=isOverride
-      ? `Manually set to ${effectiveDays}d — click ↺ to reset to auto (${Math.max(1,teamSprintDays-bhDays)}d)`
-      : (bhDays>0?`Auto: ${teamSprintDays} sprint days − ${bhDays} bank holiday(s)`:'');
-    const resetBtn=isOverride?`<button class="reset-days-btn" onclick="resetMemberDays('${role}','${m.id}')" title="Reset to auto">↺</button>`:'';
-    return `<div class="member-row">
-      <div class="member-name-cell"><div class="avatar" style="background:${getColor(i)}">${esc(getInitials(m.name))}</div>${esc(m.name)}</div>
-      <div class="cell-input-wrap">
-        <input type="number" class="${inputClass}" min="1" max="60" value="${effectiveDays}" title="${inputTitle}" oninput="setMemberDays('${role}','${m.id}',this.value)" />
-        ${resetBtn}
+    const v=rowView(team,m);
+    const who=esc(m.name);
+    return `<div class="member-row" data-mid="${m.id}">
+      <div class="member-name-cell"><div class="avatar" style="background:${getColor(i)}">${esc(getInitials(m.name))}</div>${who}</div>
+      <div class="cell-input-wrap" data-label="Sprint days">
+        <input type="number" class="${v.daysClass}" data-f="days" min="1" max="60" value="${v.effectiveDays}" title="${v.daysTitle}" aria-label="Sprint days for ${who}" oninput="setMemberDays('${role}','${m.id}',this.value)" onchange="settleRow('${role}','${m.id}',this)" />
+        <button class="reset-days-btn" style="${v.isOverride?'':'display:none'}" onclick="resetMemberDays('${role}','${m.id}')" title="Reset to auto" aria-label="Reset sprint days for ${who}">↺</button>
       </div>
-      <div><input type="number" class="cell-input" min="0" max="${effectiveDays}" placeholder="0" value="${leaveDays||''}" oninput="setMemberHols('${role}','${m.id}',this.value)" /></div>
-      <div><input type="number" class="fte-input" min="0.1" max="1" step="0.1" value="${fte}" title="Full-time equivalent (1 = full time, 0.6 = 3 days/week)" oninput="setMemberFte('${role}','${m.id}',this.value)" /></div>
-      <div class="avail-days ${pctClass(pct)}">${availDisplay}d</div>
-      <div><button class="btn btn-danger-soft" onclick="removeMember('${role}','${m.id}')">✕</button></div>
+      <div data-label="Leave"><input type="number" class="cell-input" data-f="leave" min="0" max="60" step="0.5" placeholder="0" value="${m.holidays||''}" title="Days off this sprint. Half days are fine." aria-label="Days of leave for ${who}" oninput="setMemberHols('${role}','${m.id}',this.value)" onchange="settleRow('${role}','${m.id}',this)" /></div>
+      <div data-label="FTE"><input type="number" class="fte-input" data-f="fte" min="0.05" max="1" step="0.05" value="${v.fte}" title="Full-time equivalent (1 = full time, 0.6 = 3 days a week)" aria-label="FTE for ${who}" oninput="setMemberFte('${role}','${m.id}',this.value)" onchange="settleRow('${role}','${m.id}',this)" /></div>
+      <div class="avail-days ${v.pctCls}" data-label="Available">${v.availDisplay}d</div>
+      <div><button class="btn btn-danger-soft" onclick="removeMember('${role}','${m.id}')" aria-label="Remove ${who}">✕</button></div>
     </div>`;
   }).join('');
+}
+
+function rowView(team,m){
+  const teamSprintDays=parseInt(team.sprintDays)||10, bhDays=getActiveBHCount(team);
+  const isOverride=(m.sprintDaysOverride!==null && m.sprintDaysOverride!==undefined);
+  const effectiveDays=getEffectiveDays(m,teamSprintDays,bhDays), fte=(m.fte>0?m.fte:1);
+  const avail=memberAvailableDays(m,teamSprintDays,bhDays), possible=teamSprintDays*fte;
+  return { isOverride, effectiveDays, fte, availDisplay:Math.round(avail*10)/10,
+    pctCls:pctClass(possible>0?Math.round(avail/possible*100):0),
+    daysClass:isOverride?'cell-input is-override':(bhDays>0?'cell-input is-auto':'cell-input'),
+    daysTitle:isOverride?`Set by hand to ${effectiveDays}. Use ↺ to go back to ${Math.max(1,teamSprintDays-bhDays)}.`
+      :(bhDays>0?`${teamSprintDays} sprint days minus ${bhDays} bank holiday${bhDays===1?'':'s'}`:'') };
+}
+
+// Updates everything in a row except the box being typed in.
+function refreshRow(role,m){
+  const team=getTeam(state.activeTeamId), row=document.querySelector(`#${role}-rows [data-mid="${m.id}"]`); if(!row) return;
+  const v=rowView(team,m), days=row.querySelector('[data-f=days]'), avail=row.querySelector('.avail-days');
+  if(document.activeElement!==days) days.value=v.effectiveDays;
+  days.className=v.daysClass; days.title=v.daysTitle;
+  row.querySelector('.reset-days-btn').style.display=v.isOverride?'':'none';
+  avail.className='avail-days '+v.pctCls; avail.textContent=v.availDisplay+'d';
+  updateCapacity(team);
+}
+// On leaving a box, show the value that was actually stored.
+function settleRow(role,mid,input){
+  const team=getTeam(state.activeTeamId), m=team&&team[role].find(x=>x.id===mid); if(!m) return;
+  if(input.dataset.f==='days'){
+    if(input.value==='') m.sprintDaysOverride=null;
+    input.value=rowView(team,m).effectiveDays;
+    refreshRow(role,m); triggerAutoSave();
+  }
+  if(input.dataset.f==='leave') input.value=m.holidays||'';
+  if(input.dataset.f==='fte') input.value=m.fte;
 }
 
 // ════════════════════════════════════════════════
@@ -1216,22 +1318,21 @@ function updateCapacity(team){
 function setMemberHols(role,mid,val){
   const team=getTeam(state.activeTeamId); if(!team) return;
   const m=team[role].find(x=>x.id===mid); if(!m) return;
-  const teamDays=parseInt(team.sprintDays)||10, bhDays=getActiveBHCount(team), eff=getEffectiveDays(m,teamDays,bhDays);
-  let v=parseInt(val); if(isNaN(v)||v<0) v=0; if(v>eff) v=eff;
-  m.holidays=v; triggerAutoSave(); renderRows(role); updateCapacity(team);
+  const eff=getEffectiveDays(m,parseInt(team.sprintDays)||10,getActiveBHCount(team));
+  m.holidays=Math.round(num(val,0,eff,0)*2)/2;
+  triggerAutoSave(); refreshRow(role,m);
 }
 function setMemberDays(role,mid,val){
   const team=getTeam(state.activeTeamId); if(!team) return;
   const m=team[role].find(x=>x.id===mid); if(!m) return;
-  let v=parseInt(val); if(isNaN(v)||v<1) v=1;
-  m.sprintDaysOverride=v; if((m.holidays||0)>v) m.holidays=v;
-  triggerAutoSave(); renderRows(role); updateCapacity(team);
+  const v=num(val,1,60,null); if(v===null) return;          // still typing
+  m.sprintDaysOverride=Math.round(v); triggerAutoSave(); refreshRow(role,m);
 }
 function setMemberFte(role,mid,val){
   const team=getTeam(state.activeTeamId); if(!team) return;
   const m=team[role].find(x=>x.id===mid); if(!m) return;
-  let v=parseFloat(val); if(isNaN(v)||v<=0) v=1; if(v>1) v=1;
-  m.fte=Math.round(v*10)/10; triggerAutoSave(); renderRows(role); updateCapacity(team);
+  const v=parseFloat(val); if(!(v>0)) return;               // "0." on the way to 0.6
+  m.fte=Math.max(0.05,Math.min(1,Math.round(v*100)/100)); triggerAutoSave(); refreshRow(role,m);
 }
 function resetMemberDays(role,mid){
   const team=getTeam(state.activeTeamId); if(!team) return;
@@ -1278,13 +1379,13 @@ function onNotesChange(){ const team=getTeam(state.activeTeamId); if(!team) retu
 function hasMeaningfulData(){ return state.teams.some(t=>t.dev.length+t.qa.length>0); }
 function recentlyHandled(){ const now=Date.now(); return (now-lastReminderAt<120000)||(now-lastExportAt<120000); }
 function showBackupToast(){
-  if(!hasMeaningfulData()||recentlyHandled()) return;
+  if(viewing||!hasMeaningfulData()||recentlyHandled()) return;
   lastReminderAt=Date.now();
   document.getElementById('backupToast').style.display='flex';
 }
 function dismissBackupToast(){ document.getElementById('backupToast').style.display='none'; lastReminderAt=Date.now(); scheduleReminder(); }
 function scheduleReminder(){ clearTimeout(reminderTimer); reminderTimer=setTimeout(showBackupToast,600000); } // 10 min
-function maybeRemindOnTeamAdd(){ if(!recentlyHandled() && hasMeaningfulData()) showBackupToast(); }
+function maybeRemindOnTeamAdd(){ if(!viewing && !recentlyHandled() && hasMeaningfulData()) showBackupToast(); }
 
 // ════════════════════════════════════════════════
 // CAP-7: SUMMARY (copy markdown + print)
@@ -1334,7 +1435,7 @@ function copySummary(){
   if(!state.teams.length){ alert('Add a team first.'); return; }
   const md=buildSummaryMarkdown();
   navigator.clipboard?.writeText(md).then(
-    ()=>miniToast('✓ Summary copied as Markdown'),
+    ()=>{ miniToast('✓ Summary copied as Markdown'); window.Toolkit?.count('planner-copy-summary'); window.Toolkit?.thanks(); },
     ()=>fallbackCopy(md)
   );
 }
@@ -1343,9 +1444,9 @@ function fallbackCopy(text){
   try{ document.execCommand('copy'); miniToast('✓ Summary copied'); }catch{ alert('Copy failed — here is the summary:\n\n'+text); }
   document.body.removeChild(ta);
 }
-function miniToast(msg){
+function miniToast(msg,ms=2600){
   const el=document.getElementById('toast'); el.textContent=msg; el.style.display='flex';
-  clearTimeout(el._t); el._t=setTimeout(()=>{el.style.display='none';},2600);
+  clearTimeout(el._t); el._t=setTimeout(()=>{el.style.display='none';},ms);
 }
 function printSummary(){
   if(!state.teams.length){ alert('Add a team first.'); return; }
@@ -1387,17 +1488,113 @@ function mdToHtml(md){
 }
 
 // ════════════════════════════════════════════════
+// SHARE A PLAN: the whole plan is packed into the link after '#', which browsers never
+// send to a server. Opening it shows the plan without touching the visitor's own.
+// ════════════════════════════════════════════════
+const toB64=b=>{ let t=''; b.forEach(x=>t+=String.fromCharCode(x)); return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const fromB64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function squeeze(bytes,Stream){ return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new Stream('deflate-raw'))).arrayBuffer()); }
+async function packPlan(p){
+  const mem=m=>[m.name,m.holidays||0,m.sprintDaysOverride,m.fte];
+  const small=[1,p.sprintName,p.teams.map(t=>[t.name,t.color,t.sprintDays,t.velocity,t.goal,t.notes,t.startDate,t.useBankHols?1:0,t.region,t.excludedBankHols,t.dev.map(mem),t.qa.map(mem)])];
+  return toB64(await squeeze(new TextEncoder().encode(JSON.stringify(small)),CompressionStream));
+}
+async function unpackPlan(code){
+  const [v,sprintName,teams]=JSON.parse(new TextDecoder().decode(await squeeze(fromB64(code),DecompressionStream)));
+  if(v!==1||!Array.isArray(teams)) throw new Error('Unknown plan format');
+  const mem=m=>({name:m[0],holidays:m[1],sprintDaysOverride:m[2],fte:m[3]});
+  return cleanPlan({ sprintName, activeTeamId:teams.length>1?OVERVIEW_ID:null, teams:teams.map(t=>({name:t[0],color:t[1],sprintDays:t[2],velocity:t[3],goal:t[4],notes:t[5],startDate:t[6],useBankHols:!!t[7],region:t[8],excludedBankHols:t[9],dev:t[10].map(mem),qa:t[11].map(mem)})) });
+}
+async function copyPlanLink(){
+  if(!state.teams.length){ alert('Add a team first.'); return; }
+  let link;
+  try{ link=location.href.split('#')[0].split('?')[0]+'#plan='+await packPlan(state); }
+  catch(e){ alert('This browser is too old to make share links. Use Export instead.'); return; }
+  const msg=link.length>7000?'✓ Link copied. It is very long, so some chat apps may cut it. Export is safer.':'✓ Link copied. Anyone with it can see the names, leave and notes in this plan.';
+  try{ await navigator.clipboard.writeText(link); miniToast(msg,5200); }catch(e){ prompt('Copy this link:',link); }
+  window.Toolkit?.count('planner-share'); window.Toolkit?.thanks();
+}
+
+function showView(kind){
+  viewing=kind;
+  const shared=kind==='shared';
+  document.getElementById('viewBanner').style.display=kind?'flex':'none';
+  if(kind){
+    document.getElementById('viewBannerText').textContent=shared?"You're looking at a plan someone shared. Changes you make here aren't saved.":'This is an example with made-up people. Try changing it. Nothing is saved.';
+    document.getElementById('viewKeep').textContent=shared?'Add to my planner':'Start my own plan';
+    document.getElementById('viewLeave').textContent='Close';
+    document.getElementById('viewLeave').style.display=shared?'':'none';
+    showSaveStatus('viewing');
+  }
+}
+function leaveViewedPlan(){
+  clearTimeout(autoSaveTimer); autoSaveTimer=null;
+  showView(null);
+  state={ sprintName:'', teams:[], activeTeamId:null };
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ location.hash=''; }
+  loadState(); start();
+}
+function keepViewedPlan(){
+  if(viewing!=='shared') return leaveViewedPlan();
+  const theirs=state;
+  leaveViewedPlan();
+  if(!state.teams.length||!state.sprintName) state.sprintName=theirs.sprintName||state.sprintName;
+  state.teams.push(...theirs.teams);
+  state.activeTeamId=theirs.teams.length>1?OVERVIEW_ID:theirs.teams[0]?.id;
+  saveState(); start(); miniToast('✓ Added to your planner');
+}
+
+function examplePlan(){
+  // Start on the Monday of a week that contains the next bank holiday, so it shows up in the numbers.
+  const today=toDateStr(new Date()), next=Object.keys(BH_DATA[DEFAULT_REGION]||{}).sort().find(d=>d>today);
+  const mon=next?parseDateLocal(next):new Date(); mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  const startDate=toDateStr(mon), m=(name,holidays=0,fte=1)=>({name,holidays,fte});
+  return cleanPlan({ sprintName:'Sprint 24', activeTeamId:OVERVIEW_ID, teams:[
+    { name:'Checkout', sprintDays:10, velocity:42, startDate, goal:'Guest checkout live for everyone', dev:[m('Alice Chen',2),m('Bob Patel'),m('Carol Smith',0,0.6),m('David Kim',0.5)], qa:[m('Eva Müller',1)] },
+    { name:'Mobile app', sprintDays:10, velocity:30, startDate, goal:'Faster search', dev:[m('Femi Ade'),m('Grace Lee',3),m('Hugo Silva')], qa:[m('Isla Brown',0,0.8)] },
+  ]});
+}
+function openExample(){ state=examplePlan(); showView('example'); start(); window.Toolkit?.count('planner-example'); }
+
+// Keep the teams, move the dates on, clear what only belonged to the old sprint.
+function nextSprint(){
+  if(!state.teams.length){ alert('Add a team first.'); return; }
+  if(!confirm('Set up the next sprint?\n\nTeams, people, FTE and velocity stay. Dates move on. Leave, goals, notes and any hand-set sprint days are cleared.\n\nExport first if you want to keep this sprint.')) return;
+  state.teams.forEach(t=>{
+    const w=sprintWindow(t);
+    if(w){ const d=new Date(w.end); do{ d.setDate(d.getDate()+1); }while(d.getDay()===0||d.getDay()===6); t.startDate=toDateStr(d); }
+    t.goal=''; t.notes=''; t.excludedBankHols=[];
+    [...t.dev,...t.qa].forEach(m=>{ m.holidays=0; m.sprintDaysOverride=null; });
+  });
+  state.sprintName=state.sprintName.replace(/(\d+)(?!.*\d)/,n=>String(+n+1).padStart(n.length,'0'));
+  triggerAutoSave(); start(); miniToast('✓ Ready for the next sprint');
+  window.Toolkit?.count('planner-next-sprint');
+}
+
+// ════════════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════════════
 document.getElementById('sprintNameInput').addEventListener('input',e=>{ state.sprintName=e.target.value; triggerAutoSave(); });
 
+function start(){ document.getElementById('sprintNameInput').value=state.sprintName||''; renderAll(); }
+
+async function openFromAddress(){
+  const hash=location.hash;
+  if(hash==='#example'){ openExample(); return true; }
+  if(hash.startsWith('#plan=')){
+    try{ state=await unpackPlan(hash.slice(6)); showView('shared'); start(); window.Toolkit?.count('planner-opened-shared'); return true; }
+    catch(e){ alert("That shared link is incomplete, so the plan can't be opened. Ask for it to be sent again."); }
+  }
+  return false;
+}
+window.addEventListener('hashchange',openFromAddress);
+
 (async function init(){
   await loadBankHolidays();
-  loadState();
-  document.getElementById('sprintNameInput').value=state.sprintName||'';
-  renderAll();
+  if(!await openFromAddress()){ loadState(); start(); }
   scheduleReminder();
 })();
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>

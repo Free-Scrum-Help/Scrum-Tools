@@ -1,10 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Check a user story against INVEST and a Definition of Ready, and write its acceptance criteria. Free, no sign-up.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://free-scrum-help.github.io/Scrum-Tools/pbi-refinement.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scrum Toolkit">
+<meta property="og:title" content="Is this story ready?">
+<meta property="og:description" content="Check a user story against INVEST and a Definition of Ready, and write its acceptance criteria. Free, no sign-up.">
+<meta property="og:url" content="https://free-scrum-help.github.io/Scrum-Tools/pbi-refinement.html">
+<meta property="og:image" content="https://free-scrum-help.github.io/Scrum-Tools/assets/share-home.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>PBI Refinement — Story Readiness</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="assets/fonts.css" rel="stylesheet">
 <style>
 :root {
   --navy-900:#080E1A; --navy-800:#0D1829; --navy-700:#132038; --navy-600:#1A2A48; --navy-500:#243659;
@@ -37,7 +49,8 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 
 .page { max-width:1080px; margin:0 auto; padding:24px 24px 80px; }
 .layout { display:grid; grid-template-columns:1fr 340px; gap:20px; align-items:start; }
-@media (max-width:880px){ .layout{ grid-template-columns:1fr; } }
+@media (max-width:880px){ .layout{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:680px){ .header{ height:auto; flex-wrap:wrap; gap:8px; padding:10px 14px; position:static; } .hdr-right{ flex-wrap:wrap; } .page{ padding:16px 12px 40px; } .card-head{ flex-wrap:wrap; } }
 
 .card { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; margin-bottom:20px; }
 .card-head { padding:14px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
@@ -246,7 +259,7 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 </div>
 
 <div class="mini-toast" id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.js" async></script>
+<script src="assets/vendor/docx-8.5.0.js" async></script>
 <script>
 // ════════════════════════════════════════
 // STATE
@@ -604,7 +617,7 @@ function mdToHtml(md){
 function fmtInline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[x\]/g,'☑').replace(/\[ \]/g,'☐'); }
 
 function exportWord(){
-  if(typeof docx==='undefined'){ toast('Word export needs internet — copying Markdown instead'); copyOut(); return; }
+  if(typeof docx==='undefined'){ toast('Word export is still loading, so this was copied as text instead'); copyOut(); return; }
   try{
     const {Document,Packer,Paragraph,TextRun,HeadingLevel}=docx;
     const kids=[];
@@ -669,5 +682,6 @@ function init(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>
