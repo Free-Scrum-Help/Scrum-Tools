@@ -8,9 +8,10 @@ Free tools for agile teams. No sign-up, no server. Live at https://free-scrum-he
 | Jira Sprint Reporter | `jira-sprint-reporter.html` |
 | Story Point Estimator | `story-point-estimator.html` |
 | Story Point Estimator, product version | `story-point-estimator-rota.html` |
+| Quarter Planner | `quarter-planner.html` |
 | PBI Refinement | `pbi-refinement.html` |
 
-Add `#example` to the planner or reporter address to open it with made-up data. Use those links when sharing.
+Add `#example` to the capacity planner, quarter planner or reporter address to open it with made-up data. Use those links when sharing.
 
 ## Settings
 
@@ -43,3 +44,7 @@ Page width, header, footer line-up and the side panel are shared by every tool. 
 ## Story readiness backlog
 
 Stories are kept in the browser under `pbiBacklog` (the list) and `pbiRefinement` (the one being written). “Export for Jira” writes one row per story, using Jira's own markup in the description and one `Labels` column per label. Jira takes 250 rows per file from people who aren't admins, so longer backlogs come out as several files.
+
+## Quarter planner
+
+The page is `quarter-planner.html` and its code is `assets/quarter-planner.js`. The plan is kept in the browser under `quarterPlannerV1`. Capacity comes from `assets/shared.js`, the same code the Capacity Planner uses, so a team always gets the same number in both. Share links leave out people's names and leave: teams travel as totals. “Save file” keeps everything.

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="Free sprint capacity planner, Jira sprint reporter and estimation tools. No sign-up. Your data stays in your browser.">
+<meta name="description" content="Free tools to plan sprints and quarters, report from Jira and estimate work. No sign-up. Your data stays in your browser.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://free-scrum-help.github.io/Scrum-Tools/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scrum Toolkit">
 <meta property="og:title" content="Scrum Toolkit: free tools for agile teams">
-<meta property="og:description" content="Free sprint capacity planner, Jira sprint reporter and estimation tools. No sign-up. Your data stays in your browser.">
+<meta property="og:description" content="Free tools to plan sprints and quarters, report from Jira and estimate work. No sign-up. Your data stays in your browser.">
 <meta property="og:url" content="https://free-scrum-help.github.io/Scrum-Tools/">
 <meta property="og:image" content="https://free-scrum-help.github.io/Scrum-Tools/assets/share-home.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -159,7 +159,7 @@ body {
 /* ── Tool grid ── */
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr); /* six tools: two even rows */
   gap: 16px;
   margin-bottom: 48px;
 }
@@ -190,6 +190,7 @@ body {
 .card-estimator { --card-accent: #FF721E; --card-rgb: 255,114,30; }
 .card-rota-est  { --card-accent: #22D17B; --card-rgb: 34,209,123; }
 .card-pbi       { --card-accent: #FF6A1A; --card-rgb: 255,106,26; }
+.card-quarter   { --card-accent: #A78BFA; --card-rgb: 167,139,250; }
 .card-jira      { --card-accent: #5B9BF5; --card-rgb: 91,155,245; }
 
 .tool-card-top {
@@ -281,7 +282,7 @@ body {
   padding: 24px 40px;
 }
 .footer-inner {
-  max-width: 1100px; margin: 0 auto;
+  
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 12px;
 }
@@ -293,6 +294,7 @@ body {
 .footer-note { font-size: 0.7rem; color: var(--text-muted); }
 
 /* ── Responsive ── */
+@media (max-width: 1000px) { .tool-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) {
   .hero { padding-top: 48px; padding-bottom: 36px; }
   .tool-grid { grid-template-columns: 1fr; }
@@ -358,6 +360,26 @@ body {
       </div>
       <div class="tool-cta">
         <span class="tool-cta-label">Open planner</span>
+        <div class="tool-cta-arrow">→</div>
+      </div>
+    </a>
+
+    <!-- Quarter Planner -->
+    <a class="tool-card card-quarter" href="quarter-planner.html">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(167,139,250,0.14);color:#A78BFA;">🧭</div>
+        <span class="tool-status status-live">Live</span>
+      </div>
+      <div class="tool-name">Quarter Planner</div>
+      <div class="tool-desc">Plan a quarter or PI on one board. See where a team has too much, or where work starts before something it depends on. Get a roadmap and a PowerPoint from the same plan.</div>
+      <div class="tool-tags">
+        <span class="tool-tag">PI planning</span>
+        <span class="tool-tag">Dependencies</span>
+        <span class="tool-tag">Roadmap</span>
+        <span class="tool-tag">PowerPoint</span>
+      </div>
+      <div class="tool-cta">
+        <span class="tool-cta-label">Open quarter planner</span>
         <div class="tool-cta-arrow">→</div>
       </div>
     </a>
