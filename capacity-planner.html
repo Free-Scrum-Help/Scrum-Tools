@@ -91,22 +91,6 @@ html[data-theme=light] {
     border-bottom:1px solid var(--border);
     padding:0 40px;
   }
-  .header-inner {
-    max-width:1280px; margin:0 auto; height:64px;
-    display:flex; align-items:center; justify-content:space-between; gap:20px;
-  }
-  .logo-area { display:flex; align-items:center; gap:12px; }
-  .logo-mark {
-    width:34px; height:34px;
-    background:linear-gradient(135deg,var(--orange) 0%,var(--orange-hot) 100%);
-    border-radius:8px; display:flex; align-items:center; justify-content:center;
-    font-family:'Outfit',sans-serif; font-weight:900; font-size:0.82rem; color:white;
-    box-shadow:var(--orange-glow); flex-shrink:0; letter-spacing:-0.02em;
-  }
-  .logo-text { display:flex; flex-direction:column; line-height:1.1; }
-  .logo-text .brand { font-family:'Outfit',sans-serif; font-weight:800; font-size:1rem; letter-spacing:-0.02em; }
-  .logo-text .brand span { color:var(--orange); }
-  .logo-text .sub { font-size:0.65rem; color:var(--text-muted); font-weight:500; letter-spacing:0.08em; text-transform:uppercase; }
   .sprint-input {
     background:rgb(var(--fg,255 255 255) / 0.05); border:1px solid var(--border); border-radius:8px;
     color:var(--text); padding:7px 14px; font-family:'IBM Plex Sans',sans-serif;
@@ -137,7 +121,7 @@ html[data-theme=light] {
   .btn-small { padding:5px 12px; font-size:0.75rem; }
 
   /* ── Tabs ── */
-  .tabs-area { max-width:1280px; margin:0 auto; padding:24px 40px 0; position:relative; z-index:1; }
+  .tabs-area { padding-top:18px; position:relative; z-index:1; }
   .tabs { display:flex; gap:4px; border-bottom:1px solid var(--border); }
   .tab-btn {
     padding:12px 24px 14px; border:none; background:transparent;
@@ -157,13 +141,14 @@ html[data-theme=light] {
   .tab-count { font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:10px; }
 
   /* ── Main ── */
-  .main { max-width:1280px; margin:0 auto; padding:24px 40px 80px; position:relative; z-index:1; }
+  .main { padding-top:20px; padding-bottom:16px; position:relative; z-index:1; }
   .team-panel { display:none; }
   .team-panel.active { display:block; animation:slideIn 0.3s ease both; }
   @keyframes slideIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 
   /* ── Config Row ── */
-  .config-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:16px; }
+  .config-row { margin-bottom:16px; }
+  .members { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr)); gap:0 20px; align-items:start; }
 
   /* ── Glass Card ── */
   .glass-card {
@@ -434,12 +419,8 @@ html[data-theme=light] {
   input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity:1; }
 
   @media (max-width:900px) {
-    .header,.tabs-area,.main { padding-left:16px; padding-right:16px; }
-    .config-row { grid-template-columns:1fr; }
-    .table-header,.member-row { grid-template-columns:1fr 75px 75px 60px 44px; }
-    .table-header .th:nth-child(4),.member-row > *:nth-child(4) { display:none; }
+    .table-header,.member-row { grid-template-columns:minmax(100px,1fr) 74px 68px 68px 62px 36px; }
   }
-  a.logo-area { text-decoration:none; color:inherit; }
   .view-banner {
     position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 18px;
     padding:12px 20px; background:var(--amber-dim); border-bottom:1px solid rgba(255,190,69,0.35); font-size:0.88rem;
@@ -447,18 +428,10 @@ html[data-theme=light] {
   .view-banner-actions { display:flex; gap:8px; flex-wrap:wrap; }
   .ov-scroll { overflow-x:auto; }
   .header-actions .btn, .save-badge { white-space:nowrap; }
-  .logo-text .sub { white-space:nowrap; }
   html[data-theme=light] input[type="date"]::-webkit-calendar-picker-indicator { filter:none; opacity:.65; }
-  @media (max-width:1340px) {
-    .header-inner { height:auto; flex-wrap:wrap; padding:10px 0; gap:10px; }
-    .header-actions { flex-wrap:wrap; }
-  }
   @media (max-width:640px) {
-    .header { position:static; }
     .sprint-input { width:100%; }
-    .header-inner > div:nth-child(2) { flex:1; min-width:140px; }
     .glass-card { padding:18px 16px; }
-    .main { padding-bottom:40px; }
     .capacity-metrics { flex-wrap:wrap; row-gap:14px; }
     .cap-metric { flex:1 0 30%; }
     .field-input.wide { width:100%; }
@@ -491,11 +464,12 @@ html[data-theme=light] {
   .tab-btn { position:relative; }
   .tab-btn .tab-close {
     margin-left:2px; width:16px; height:16px; border-radius:4px;
-    display:none; align-items:center; justify-content:center;
+    display:inline-flex; visibility:hidden; align-items:center; justify-content:center;
     font-size:0.78rem; line-height:1; color:var(--text-muted);
     background:transparent; border:none; cursor:pointer; padding:0; transition:all 0.15s;
   }
-  .tab-btn:hover .tab-close { display:inline-flex; }
+  .tab-btn:hover .tab-close, .tab-btn:focus-within .tab-close { visibility:visible; }
+  @media (hover:none) { .tab-btn .tab-close { display:none; } } /* on touch, use Delete team */
   .tab-btn .tab-close:hover { background:var(--red-dim); color:var(--red); }
   .add-team-btn {
     padding:12px 18px 14px; border:none; background:transparent;
@@ -607,24 +581,40 @@ html[data-theme=light] {
   .ov-team-table tr:last-child td { border-bottom:none; }
   .ov-team-name { display:flex; align-items:center; gap:9px; font-weight:600; }
   .ov-team-table th:not(:first-child), .ov-team-table td:not(:first-child) { text-align:center; }
+  @media (max-width:680px) {
+    .tabs { flex-wrap:nowrap; overflow:auto hidden; scrollbar-width:none; }
+    .tab-btn, .add-team-btn { flex:none; white-space:nowrap; padding-left:14px; padding-right:14px; margin-bottom:0; }
+  }
+
+  /* This header has the most buttons, so its second row starts sooner */
+  @media (max-width:1380px) { .tk-bar .tk-actions { order:3; width:100%; } }
+  @media (max-width:480px) { .header-inner > div:nth-child(2) { order:2; width:100%; } }
+
+  /* Estimated capacity stays in view while you edit people and leave */
+  .cap-card { flex:none; }
+  .cap-card .capacity-metrics { display:grid; grid-template-columns:repeat(3,1fr); row-gap:16px; }
+  .cap-card .cap-metric:nth-child(3n) { border-right:none; }
+  @media (max-width:880px) {
+    .cap-card { padding:10px 12px 12px; background:rgb(var(--card,15 31 56)); }
+    .cap-card .card-title, .cap-card .progress-labels, .cap-card .cap-sub, .cap-card .cap-metric:nth-child(odd) { display:none; }
+    .cap-card .cap-metric { padding:0 6px; border-right:1px solid var(--border); }
+    .cap-card .cap-metric:last-child { border-right:none; }
+    .cap-card .cap-value { font-size:1.35rem; }
+    .cap-card .progress-wrap { margin-top:8px; }
+  }
 </style>
+<link href="assets/frame.css" rel="stylesheet">
 </head>
 <body>
 
 <!-- ══ HEADER ══ -->
-<div class="header">
+<div class="header tk-bar">
   <div class="header-inner">
-    <a class="logo-area" href="index.html" title="All free tools">
-      <div class="logo-mark">CP</div>
-      <div class="logo-text">
-        <div class="brand">Capacity<span>Planner</span></div>
-        <div class="sub">Sprint Capacity Planner</div>
-      </div>
-    </a>
+    <a class="tk-brand" href="index.html"><span class="tk-mark" aria-hidden="true">CP</span><span class="tk-name">Capacity <em>Planner</em><small>← All free tools</small></span></a>
     <div>
       <input type="text" class="sprint-input" id="sprintNameInput" placeholder="Sprint name…" aria-label="Sprint name" />
     </div>
-    <div class="header-actions">
+    <div class="header-actions tk-actions">
       <span class="save-badge" id="saveStatus">Ready</span>
       <button class="btn btn-primary btn-small" onclick="copyPlanLink()" title="Copy a link that opens this plan in anyone's browser">🔗 Share plan</button>
       <button class="btn btn-glass btn-small" onclick="nextSprint()" title="Keep the teams, move the dates on and clear leave">⏭ Next sprint</button>
@@ -1117,6 +1107,8 @@ function renderTeamPanel(t){
         </div>
       </div>
 
+      <div class="tk-split">
+      <div>
       <div class="config-row">
         <div class="glass-card">
           <div class="card-title"><div class="card-title-icon" style="background:${accentDim};color:${ink(accent)}">🗓</div>Sprint Configuration</div>
@@ -1142,7 +1134,18 @@ function renderTeamPanel(t){
           <div class="sprint-period" id="cfg-period"><span class="sprint-period-empty">Set a start date to see the sprint window</span></div>
           <div class="bh-panel" id="cfg-bhPanel"></div>
         </div>
-        <div class="glass-card">
+      </div>
+
+      <div class="members">
+      ${memberCardHTML('dev','Dev','Developers',accent,0.3,0.08)}
+      ${memberCardHTML('qa','QA','QA Engineers',accent,0.2,0.05)}
+      </div>
+
+      <div class="notes-card"><div class="notes-label">📝 Sprint Notes</div>
+        <textarea class="notes-textarea" id="cfg-notes" placeholder="Risks, blockers, context…" oninput="onNotesChange()"></textarea></div>
+      </div>
+      <div class="tk-side">
+        <div class="glass-card cap-card tk-pin">
           <div class="card-title"><div class="card-title-icon" style="background:${accentDim};color:${ink(accent)}">📊</div>Estimated Capacity</div>
           <div class="capacity-metrics" id="cfg-metrics"></div>
           <div class="progress-wrap">
@@ -1151,12 +1154,7 @@ function renderTeamPanel(t){
           </div>
         </div>
       </div>
-
-      ${memberCardHTML('dev','Dev','Developers',accent,0.3,0.08)}
-      ${memberCardHTML('qa','QA','QA Engineers',accent,0.2,0.05)}
-
-      <div class="notes-card"><div class="notes-label">📝 Sprint Notes</div>
-        <textarea class="notes-textarea" id="cfg-notes" placeholder="Risks, blockers, context…" oninput="onNotesChange()"></textarea></div>
+      </div>
     </div>`;
 
   document.getElementById('cfg-sprintDays').value=t.sprintDays||10;

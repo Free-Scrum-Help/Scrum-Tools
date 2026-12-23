@@ -99,26 +99,6 @@ body {
   display: flex; align-items: center; justify-content: space-between;
   position: sticky; top: 0;
 }
-.header-inner {
-  max-width: 1100px; margin: 0 auto; width: 100%;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.logo-area { display: flex; align-items: center; gap: 12px; }
-.logo-mark {
-  width: 34px; height: 34px; border-radius: 8px;
-  background: var(--orange);
-  box-shadow: var(--orange-glow);
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 900;
-  color: white; letter-spacing: -0.02em;
-}
-.logo-text { line-height: 1.2; }
-.brand {
-  font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 800;
-  letter-spacing: -0.01em; color: var(--text);
-}
-.brand span { color: var(--orange); }
-.sub { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
 .header-tag {
   margin-left: auto; margin-right: 12px;
   font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
@@ -314,8 +294,6 @@ body {
 
 /* ── Responsive ── */
 @media (max-width: 700px) {
-  .header, .footer { padding-left: 16px; padding-right: 16px; }
-  .hero, .section { padding-left: 16px; padding-right: 16px; }
   .hero { padding-top: 48px; padding-bottom: 36px; }
   .tool-grid { grid-template-columns: 1fr; }
   .header-tag { display: none; }
@@ -335,6 +313,7 @@ body {
 .tool-card:nth-child(4) { animation-delay: 0.26s; }
 .tool-card:nth-child(5) { animation-delay: 0.33s; }
 </style>
+<link href="assets/frame.css" rel="stylesheet">
 </head>
 <body>
 
@@ -343,15 +322,9 @@ body {
 <div class="blob blob-3"></div>
 
 <!-- Header -->
-<div class="header">
+<div class="header tk-bar">
   <div class="header-inner">
-    <div class="logo-area">
-      <div class="logo-mark">ST</div>
-      <div class="logo-text">
-        <div class="brand">Scrum<span>Toolkit</span></div>
-        <div class="sub">Free Agile Tools</div>
-      </div>
-    </div>
+    <div class="tk-brand"><span class="tk-mark" aria-hidden="true">ST</span><span class="tk-name">Scrum<em>Toolkit</em><small>Free agile tools</small></span></div>
     <div class="header-tag">Open &amp; Free</div>
   </div>
 </div>

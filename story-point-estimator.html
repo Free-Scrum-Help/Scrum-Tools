@@ -58,9 +58,6 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
   display:flex; align-items:center; justify-content:space-between;
   position:sticky; top:0; z-index:100;
 }
-.logo { font-family:'Outfit',sans-serif; font-size:0.95rem; font-weight:700; display:flex; align-items:center; gap:8px; }
-.logo-pip { width:7px; height:7px; background:var(--orange); border-radius:50%; }
-.logo em { color:var(--orange); font-style:normal; }
 .hdr-right { display:flex; gap:8px; align-items:center; }
 .save-lz { font-size:0.7rem; color:var(--text-tertiary); padding:3px 10px; border-radius:20px; border:1px solid var(--border); transition:all 0.3s; }
 .save-lz.saved { color:var(--green); border-color:rgba(34,201,122,0.3); }
@@ -72,8 +69,6 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .btn-ghost:hover { background:rgb(var(--fg,255 255 255) / 0.1); color:var(--text-primary); }
 .btn-danger { background:rgba(255,82,82,0.08); color:var(--red); border:1px solid rgba(255,82,82,0.18); }
 .btn-danger:hover { background:rgba(255,82,82,0.16); }
-
-.page { max-width:960px; margin:0 auto; padding:28px 24px 80px; }
 
 /* Story bar */
 .story-bar { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); padding:20px 24px; margin-bottom:20px; display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; }
@@ -110,25 +105,17 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .opt-sub { font-size:0.66rem; color:var(--text-tertiary); line-height:1.35; text-align:center; }
 
 /* Score panel */
-.score-panel { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); padding:22px 24px; margin-bottom:20px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
-.breakdown { display:flex; align-items:center; gap:8px; flex:1; flex-wrap:wrap; }
-.sc-pill { display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 14px; border-radius:var(--r); border:1px solid var(--border-strong); background:var(--navy-600); min-width:68px; }
-.sc-pill.p-low  { background:rgba(34,201,122,0.09);  border-color:rgba(34,201,122,0.3); }
-.sc-pill.p-med  { background:rgba(245,166,35,0.09);  border-color:rgba(245,166,35,0.3); }
-.sc-pill.p-high { background:rgba(255,82,82,0.09);   border-color:rgba(255,82,82,0.3);  }
-.sc-pill-lbl { font-size:0.6rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-tertiary); }
-.sc-pill.p-low  .sc-pill-lbl { color:var(--green); }
-.sc-pill.p-med  .sc-pill-lbl { color:var(--amber); }
-.sc-pill.p-high .sc-pill-lbl { color:var(--red);   }
-.sc-pill-val { font-family:'Outfit',sans-serif; font-size:1.15rem; font-weight:800; color:var(--text-tertiary); }
-.sc-pill.p-low  .sc-pill-val { color:var(--green); }
-.sc-pill.p-med  .sc-pill-val { color:var(--amber); }
-.sc-pill.p-high .sc-pill-val { color:var(--red);   }
-.sc-pill-tier { font-size:0.6rem; color:inherit; opacity:0.7; }
-.sep { font-size:1rem; color:var(--text-tertiary); font-weight:300; margin-top:12px; }
-.total-pill { display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 18px; border-radius:var(--r); background:var(--navy-600); border:1px solid var(--border-strong); min-width:70px; }
-.total-pill-lbl { font-size:0.6rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-tertiary); }
-.total-pill-val { font-family:'Outfit',sans-serif; font-size:1.15rem; font-weight:800; color:var(--text-secondary); }
+.score-panel { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); padding:14px 16px 16px; display:flex; flex-direction:column; gap:12px; flex:none; }
+.score-panel > .btn { justify-content:center; padding:10px 14px; }
+.breakdown { display:grid; gap:1px; order:1; }
+.score-panel > .btn { order:2; }
+.sep { display:none; }
+.sc-pill,.total-pill { display:grid; grid-template-columns:minmax(0,1fr) auto 1.6em; gap:10px; align-items:baseline; padding:4px 2px; font-size:0.8rem; color:var(--text-tertiary); }
+.sc-pill-lbl { color:var(--text-secondary); }
+.sc-pill-tier { grid-column:2; grid-row:1; font-size:0.76rem; }
+.sc-pill-val,.total-pill-val { grid-column:3; grid-row:1; font-family:'Outfit',sans-serif; font-weight:800; font-size:0.95rem; text-align:right; }
+.sc-pill.p-low  { color:var(--green); } .sc-pill.p-med { color:var(--amber); } .sc-pill.p-high { color:var(--red); }
+.total-pill { border-top:1px solid var(--border); margin-top:3px; padding-top:7px; font-weight:700; color:var(--text-primary); }
 
 .result-block { display:flex; flex-direction:column; align-items:center; gap:3px; padding:14px 24px; border-radius:var(--r-lg); border:2px solid var(--border-strong); background:var(--navy-800); transition:all 0.25s; min-width:110px; text-align:center; }
 .result-block.lit { border-color:var(--orange); background:rgba(255,106,26,0.12); }
@@ -148,51 +135,55 @@ body { font-family:'IBM Plex Sans',sans-serif; background:var(--navy-800); color
 .ov-note { font-size:0.68rem; color:var(--text-tertiary); font-style:italic; }
 
 /* History */
-.history-card { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; }
-.history-head { padding:14px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.history-card { background:var(--navy-700); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; display:flex; flex-direction:column; min-height:0; }
+#historyBody { display:flex; flex-direction:column; min-height:0; }
+.h-list { overflow-y:auto; min-height:0; scrollbar-width:thin; }
+.history-head { flex:none; padding:12px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
 .history-head h2 { font-family:'Outfit',sans-serif; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-tertiary); display:flex; align-items:center; gap:8px; }
 .cnt-badge { background:var(--orange); color:white; font-size:0.62rem; font-weight:700; padding:2px 8px; border-radius:12px; }
-.h-table { width:100%; border-collapse:collapse; }
-.h-table th { padding:9px 18px; font-size:0.63rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-tertiary); text-align:left; border-bottom:1px solid var(--border); }
-.h-table td { padding:11px 18px; font-size:0.84rem; border-bottom:1px solid var(--border); color:var(--text-secondary); vertical-align:middle; }
-.h-table tbody tr:last-child td { border-bottom:none; }
-.h-table tbody tr:hover td { background:rgb(var(--fg,255 255 255) / 0.015); }
-.td-ref { color:var(--orange); font-size:0.7rem; font-weight:600; letter-spacing:0.04em; white-space:nowrap; }
-.td-title { color:var(--text-primary); font-weight:500; }
-.td-tag { display:inline-flex; padding:2px 8px; border-radius:10px; font-size:0.67rem; font-weight:600; white-space:nowrap; }
-.tg-low  { background:rgba(34,201,122,0.1);  color:var(--green); }
-.tg-med  { background:rgba(245,166,35,0.1);  color:var(--amber); }
-.tg-high { background:rgba(255,82,82,0.1);   color:var(--red);   }
-.td-pts { font-family:'Outfit',sans-serif; font-size:1.1rem; font-weight:800; color:var(--orange); text-align:right; white-space:nowrap; }
-.h-foot { padding:12px 22px; background:var(--navy-900); border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.h-list { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); }
+.h-item { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:2px 10px; align-items:start; padding:11px 16px; border-bottom:1px solid var(--border); }
+.td-ref { grid-column:1; color:var(--orange); font-size:0.72rem; font-weight:600; }
+.td-title { grid-column:1; color:var(--text-primary); font-weight:500; font-size:0.86rem; overflow-wrap:anywhere; }
+.td-pts { grid-column:2; grid-row:1 / span 2; font-family:'Outfit',sans-serif; font-size:1.3rem; line-height:1.1; font-weight:800; color:var(--orange); white-space:nowrap; }
+.h-del { grid-column:3; grid-row:1 / span 2; padding:3px 8px; font-size:0.68rem; }
+.td-tags { grid-column:1 / -1; font-size:0.72rem; line-height:1.55; color:var(--text-tertiary); margin-top:3px; }
+.td-tags b { font-weight:600; } .tg-low { color:var(--green); } .tg-med { color:var(--amber); } .tg-high { color:var(--red); }
+.h-foot { flex:none; padding:12px 16px; background:var(--navy-900); border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
 .h-foot-lbl { font-size:0.76rem; color:var(--text-tertiary); }
 .h-foot-total { font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:800; color:var(--orange); }
-.h-empty { padding:28px; font-size:0.84rem; color:var(--text-tertiary); text-align:center; }
+.h-empty { padding:22px 18px; font-size:0.84rem; color:var(--text-tertiary); text-align:center; }
 
-a.logo { text-decoration:none; color:inherit; }
 @media (max-width:680px) {
-  .header { height:auto; flex-wrap:wrap; gap:8px; padding:10px 14px; }
   .hdr-right { flex-wrap:wrap; }
-  .matrix-card,.history-card { overflow-x:auto; }
+  .matrix-card { overflow-x:auto; }
   .matrix-table th,.matrix-table td { padding-left:6px; padding-right:6px; }
-  .breakdown { flex-wrap:wrap; }
-  .page { padding:16px 12px 60px; }
   .matrix-table thead th:not(:first-child) { width:80px; }
   .opt-btn { width:70px; padding:9px 3px; }
   .story-bar { flex-direction:column; }
   .field-ref,.field-title { width:100%; min-width:0; }
-  .score-panel { flex-direction:column; align-items:flex-start; }
+}
+/* Wide screens: the session gets its own column */
+@media (min-width:1500px) {
+  .page.tk-split { grid-template-columns:minmax(0,1fr) 744px; }
+  .tk-side.est-side { display:grid; grid-template-columns:340px minmax(0,1fr); gap:20px; align-items:start; }
+  .est-side .history-card { max-height:inherit; }
+}
+/* Phones and tablets: the result is a slim bar at the top */
+@media (max-width:880px) {
+  .score-panel { flex-direction:row; align-items:center; padding:8px 10px 8px 12px; }
+  .score-panel .breakdown { display:none; }
+  .score-panel .result-block { flex:1; flex-direction:row; align-items:baseline; gap:10px; padding:4px 2px; border:0; background:none; min-width:0; text-align:left; }
+  .score-panel .res-lbl { display:none; } .score-panel .res-pts { font-size:1.7rem; } .score-panel .res-name { font-size:0.8rem; }
 }
 </style>
+<link href="assets/frame.css" rel="stylesheet">
 </head>
 <body>
 
-<div class="header">
-  <a class="logo" href="index.html" title="All free tools">
-    <div class="logo-pip"></div>
-    Scrum<em>Toolkit</em> / Story Point Estimator
-  </a>
-  <div class="hdr-right">
+<div class="header tk-bar">
+  <a class="tk-brand" href="index.html"><span class="tk-mark" aria-hidden="true">SE</span><span class="tk-name">Story Point <em>Estimator</em><small>← All free tools</small></span></a>
+  <div class="hdr-right tk-actions">
     <span class="save-lz" id="saveLz">Ready</span>
     <button class="btn btn-ghost" onclick="exportData()">Export</button>
     <button class="btn btn-ghost" onclick="triggerImport()">Import</button>
@@ -201,7 +192,8 @@ a.logo { text-decoration:none; color:inherit; }
   </div>
 </div>
 
-<div class="page">
+<div class="page tk-split">
+<div>
 
   <!-- Story bar -->
   <div class="story-bar">
@@ -215,7 +207,7 @@ a.logo { text-decoration:none; color:inherit; }
     </div>
     <div class="bar-actions">
       <button class="btn btn-ghost" onclick="clearForm()">Clear</button>
-      <button class="btn btn-primary" id="addBtn" onclick="addToHistory()" disabled>Add to Session ↓</button>
+      <button class="btn btn-primary" id="addBtn" onclick="addToHistory()" disabled>Add to session</button>
     </div>
   </div>
 
@@ -239,27 +231,29 @@ a.logo { text-decoration:none; color:inherit; }
     </div>
   </div>
 
+</div>
+<div class="tk-side est-side">
+
   <!-- Score panel -->
-  <div class="score-panel">
+  <div class="score-panel tk-pin">
     <div class="breakdown" id="breakdown"></div>
     <div class="result-block" id="resultBlock">
       <div class="res-lbl">Suggested</div>
       <div class="res-pts" id="resPts">—</div>
       <div class="res-name" id="resName">Select all five factors</div>
     </div>
-    <button class="btn btn-primary" id="addBtn2" onclick="addToHistory()" disabled>Add to Session ↓</button>
+    <button class="btn btn-primary" id="addBtn2" onclick="addToHistory()" disabled>Add to session</button>
   </div>
 
   <!-- History -->
   <div class="history-card">
     <div class="history-head">
-      <h2>Session Estimates <span class="cnt-badge" id="cntBadge">0</span></h2>
+      <h2>Session estimates <span class="cnt-badge" id="cntBadge">0</span></h2>
     </div>
-    <div id="historyBody">
-      <div class="h-empty">No estimates yet — use the matrix above, then add stories to this session.</div>
-    </div>
+    <div id="historyBody"></div>
   </div>
 
+</div>
 </div>
 
 <script>
@@ -445,27 +439,18 @@ function clearForm() {
 function renderHistory() {
   document.getElementById('cntBadge').textContent = history.length;
   const body = document.getElementById('historyBody');
-  if (!history.length) { body.innerHTML='<div class="h-empty">No estimates yet — use the matrix above, then add stories to this session.</div>'; return; }
-  const tc = v => v==='low'?'tg-low':v==='med'?'tg-med':'tg-high';
-  const tl = v => v==='low'?'Low':v==='med'?'Medium':'High';
-  const rows = history.map(h=>`<tr>
-    <td class="td-ref">${h.ref||'—'}</td>
-    <td class="td-title">${esc(h.title)}</td>
-    <td><span class="td-tag ${tc(h.complexity)}">${tl(h.complexity)}</span></td>
-    <td><span class="td-tag ${tc(h.effort)}">${tl(h.effort)}</span></td>
-    <td><span class="td-tag ${tc(h.blast)}">${tl(h.blast)}</span></td>
-    <td><span class="td-tag ${tc(h.reversibility)}">${h.reversibility==='low'?'Easy':h.reversibility==='med'?'Partial':'Irreversible'}</span></td>
-    <td><span class="td-tag ${tc(h.qa)}">${tl(h.qa)}</span></td>
-    <td class="td-pts" title="${h.overridden?'Overridden from '+h.suggested:'Matrix suggested'}">${h.final}${h.overridden?' *':''}</td>
-    <td style="text-align:right;padding-right:14px;"><button class="btn btn-ghost" style="padding:3px 8px;font-size:0.68rem;" onclick="removeHistory(${h.id})">✕</button></td>
-  </tr>`).join('');
+  if (!history.length) { body.innerHTML='<div class="h-empty">No estimates yet. Score a story, then add it here.</div>'; return; }
+  const rows = history.map(h=>`<li class="h-item">
+    ${h.ref?`<span class="td-ref">${esc(h.ref)}</span>`:''}
+    <span class="td-title">${esc(h.title)}</span>
+    <span class="td-pts" title="${h.overridden?'Changed by hand from '+esc(h.suggested):'Suggested by the matrix'}">${esc(h.final)}${h.overridden?' *':''}</span>
+    <button class="btn btn-ghost h-del" aria-label="Remove this estimate" onclick="removeHistory(${Number(h.id)})">✕</button>
+    <span class="td-tags">${FACTORS.filter(f=>f.options[h[f.id]]).map(f=>`${f.name} <b class="tg-${h[f.id]}">${f.options[h[f.id]].label}</b>`).join(', ')}</span>
+  </li>`).join('');
   const total = history.reduce((a,h)=>a+(parseInt(h.final)||0),0);
-  body.innerHTML = `<table class="h-table">
-    <thead><tr><th>Ref</th><th>Story</th><th>Complexity</th><th>Effort</th><th>Blast Radius</th><th>Reversibility</th><th>QA Effort</th><th style="text-align:right">Points</th><th></th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table>
+  body.innerHTML = `<ul class="h-list">${rows}</ul>
   <div class="h-foot">
-    <span class="h-foot-lbl">Session total &nbsp;<span style="font-size:0.62rem;">* = manually overridden</span></span>
+    <span class="h-foot-lbl">Session total${history.some(h=>h.overridden)?'. * changed by hand':''}</span>
     <span class="h-foot-total">${total} pts</span>
   </div>`;
 }
